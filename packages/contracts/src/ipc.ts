@@ -1149,6 +1149,26 @@ export const DesktopAppleSpeechTranscribeInputSchema = Schema.Struct({
 export const SystemSettingsPaneSchema = Schema.Literals(["full-disk-access"]);
 export type SystemSettingsPane = typeof SystemSettingsPaneSchema.Type;
 
+export const DesktopNowPlayingSchema = Schema.Struct({
+  title: Schema.String,
+  artist: Schema.String,
+  playing: Schema.Boolean,
+  positionMs: Schema.Number,
+  /** 0 when the player reports no timeline. */
+  durationMs: Schema.Number,
+  /** Epoch ms at which `positionMs` was true. */
+  sampledAt: Schema.Number,
+  canPrevious: Schema.Boolean,
+  canToggle: Schema.Boolean,
+  canNext: Schema.Boolean,
+  /** Base64 image bytes. */
+  artwork: Schema.NullOr(Schema.String),
+});
+export type DesktopNowPlaying = typeof DesktopNowPlayingSchema.Type;
+
+export const DesktopNowPlayingCommandSchema = Schema.Literals(["previous", "toggle", "next"]);
+export type DesktopNowPlayingCommand = typeof DesktopNowPlayingCommandSchema.Type;
+
 export interface DesktopBridge {
   isCustomFrontend?: () => boolean;
   restoreBundledFrontend?: () => Promise<void>;
@@ -1165,6 +1185,9 @@ export interface DesktopBridge {
   getPathForFile: (file: File) => string;
   getClientPlatform: () => string;
   restartAudioService?: () => Promise<boolean>;
+  /** What the operating system says is playing. Absent where the app cannot read it. */
+  readNowPlaying?: () => Promise<DesktopNowPlaying | null>;
+  controlNowPlaying?: (command: DesktopNowPlayingCommand) => Promise<void>;
   setNotificationBadge: (badge: { count: number; image: string | null }) => Promise<void>;
   onNotificationBadgeClear: (listener: () => void) => () => void;
   onSystemResume: (listener: () => void) => () => void;

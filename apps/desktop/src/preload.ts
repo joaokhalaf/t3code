@@ -1,5 +1,6 @@
 import type {
   DesktopBridge,
+  DesktopNowPlayingCommand,
   DesktopPreviewAnnotationVoiceEvent,
   DesktopPreviewFindResultEvent,
   DesktopPreviewOpenLinkEvent,
@@ -129,6 +130,13 @@ contextBridge.exposeInMainWorld("desktopBridge", {
   getPathForFile: (file: File) => webUtils.getPathForFile(file),
   getClientPlatform: () => clientPlatform,
   restartAudioService: () => ipcRenderer.invoke(IpcChannels.RESTART_AUDIO_SERVICE_CHANNEL),
+  ...(clientPlatform === "win32"
+    ? {
+        readNowPlaying: () => ipcRenderer.invoke(IpcChannels.READ_NOW_PLAYING_CHANNEL),
+        controlNowPlaying: (command: DesktopNowPlayingCommand) =>
+          ipcRenderer.invoke(IpcChannels.CONTROL_NOW_PLAYING_CHANNEL, command),
+      }
+    : {}),
   setNotificationBadge: (badge) =>
     ipcRenderer.invoke(IpcChannels.SET_NOTIFICATION_BADGE_CHANNEL, badge),
   onNotificationBadgeClear: (listener) => {
