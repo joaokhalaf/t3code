@@ -1,0 +1,104 @@
+name: Sync
+
+# Keeps main level with the original project. Nothing is ever sent there: every write is to this repository.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    name: Merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.merge.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-ci-deps
+      - name: Merge the original project
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+          node scripts/sync-upstream.ts
+          after=$(git rev-parse HEAD)
+          if [ "$before" != "$after" ]; then
+            git push --force origin "HEAD:refs/heads/sync/upstream"
+            echo "commit=$after" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    name: Check
+    needs: merge
+    if: needs.merge.outputs.commit != ''
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.merge.outputs.commit }}
+
+  land:
+    name: Update main
+    needs: [merge, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COMMIT: ${{ needs.merge.outputs.commit }}
+    steps:
+      # Without force, GitHub refuses this when main moved meanwhile, and the next run tries again.
+      - name: Fast-forward main
+        run: |
+          gh api -X PATCH "repos/$GH_REPO/git/refs/heads/main" -f sha="$COMMIT" -F force=false --silent
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/sync/upstream" --silent
+      - name: Release at most once a day
+        run: |
+          latest=$(gh release list --exclude-drafts --limit 1 --json tagName,publishedAt \
+            --jq '.[0] | select(now - (.publishedAt | fromdate) > 82800) | .tagName | ltrimstr("v")')
+          if [ -n "$latest" ]; then
+            gh workflow run release.yml --ref main -f version="${latest%.*}.$((${latest##*.} + 1))"
+          fi
+
+  report:
+    name: Report
+    needs: [merge, check, land]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: A atualização com o projeto original falhou
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      FAILED: ${{ contains(needs.*.result, 'failure') }}
+    steps:
+      - run: |
+          issue=$(gh issue list --state open --json number,title --jq '.[] | select(.title == env.TITLE) | .number' | head -1)
+          if [ "$FAILED" = true ]; then
+            [ -n "$issue" ] || gh issue create --title "$TITLE" --body "A main continua na última versão que passou. Detalhes: $RUN_URL"
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Resolvido em $RUN_URL"
+          fi

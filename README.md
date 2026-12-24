@@ -62,18 +62,21 @@ vp run dev
 
 Abra o endereço de pareamento que aparece no terminal. O [guia de desenvolvimento](./docs/operations/00_development.md) tem os detalhes.
 
-## Atualizar a partir do projeto original
+## Atualização automática
 
-O nome e os ícones são trocados por dois scripts. Rode os dois depois de cada merge:
+O K Code acompanha o projeto original sozinho. A cada 3 horas, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito ou erro, ele abre uma issue neste repositório.
+
+Depois da primeira versão publicada, a rotina também gera um instalador novo, no máximo um por dia, e o app se atualiza por ele.
+
+Para atualizar à mão:
 
 ```bash
-git remote add upstream https://github.com/pingdotgg/t3code.git
-git fetch upstream && git merge upstream/main
-node scripts/rebrand.ts
-node apps/web/scripts/render-icons.ts
+node scripts/sync-upstream.ts
 ```
 
-Os workflows originais ficam em `.github/upstream-workflows`, que o GitHub ignora. O K Code usa só dois: `ci.yml` e `release.yml`.
+Se o projeto original mudar os ícones, rode também `node apps/web/scripts/render-icons.ts`.
+
+Os workflows originais ficam em `.github/upstream-workflows`, que o GitHub ignora.
 
 A versão anterior deste fork, chamada Parade, está na branch [`parade`](https://github.com/joaokhalaf/t3code/tree/parade). A `main` antiga ficou em [`parade-legacy`](https://github.com/joaokhalaf/t3code/tree/parade-legacy).
 
