@@ -62,7 +62,7 @@ const catalogsBefore = new Map(
 
 const files = NodeChildProcess.spawnSync(
   "git",
-  ["grep", "-lIz", "--untracked", UPSTREAM_NAME, "--", ...PATHS],
+  ["grep", "-lIzE", "--untracked", UPSTREAM_NAME.replace(" ", "( |%20|[+])"), "--", ...PATHS],
   { cwd: root, encoding: "utf8" },
 )
   .stdout.split("\0")
