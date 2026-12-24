@@ -48,6 +48,7 @@
         "prove-scenario.ts",
         // Run by hand after each upstream merge, like apps/web/scripts/render-icons.ts.
         "rebrand.ts",
+        "sync-upstream.ts",
         "scenarios/*.ts",
         "setup-worktree.ts",
         "sign-macos.ts",

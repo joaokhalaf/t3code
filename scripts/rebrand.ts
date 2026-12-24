@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- A one-shot maintenance script; synchronous Node APIs keep it small.
 // Renames the upstream product in every shipped source file and moves the translations to the keys
-// the renamed messages hash to. Safe to run again after each upstream merge.
+// the renamed messages hash to. scripts/sync-upstream.ts runs it on each side of a merge.
+//   node scripts/rebrand.ts [checkout]
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
@@ -9,7 +10,7 @@ import * as NodeUtil from "node:util";
 
 const UPSTREAM_NAME = "T3 Code";
 const NAME = "K Code";
-const root = NodePath.resolve(import.meta.dirname, "..");
+const root = NodePath.resolve(process.argv[2] ?? NodePath.join(import.meta.dirname, ".."));
 const TRANSLATED_APPS = ["apps/web", "apps/mobile", "apps/desktop"];
 const PATHS = [
   "apps/desktop",
