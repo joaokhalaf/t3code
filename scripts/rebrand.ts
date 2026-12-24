@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- A one-shot maintenance script; synchronous Node APIs keep it small.
+// Renames the upstream product in every shipped source file and moves the translations to the keys
+// the renamed messages hash to. Safe to run again after each upstream merge.
+import * as NodeChildProcess from "node:child_process";
+import * as NodeFS from "node:fs";
+import * as NodePath from "node:path";
+import * as NodeUtil from "node:util";
+
+const UPSTREAM_NAME = "T3 Code";
+const NAME = "K Code";
+const root = NodePath.resolve(import.meta.dirname, "..");
+const TRANSLATED_APPS = ["apps/web", "apps/mobile", "apps/desktop"];
+const PATHS = [
+  "apps/desktop",
+  "apps/mobile",
+  "apps/mobile-nitro",
+  "apps/server",
+  "apps/web",
+  "packages",
+  "scripts",
+  ":!scripts/rebrand.ts",
+  ":!**/translations/*.json",
+];
+
+type Catalog = Record<string, unknown>;
+
+const rename = (text: string) => text.replaceAll(UPSTREAM_NAME, NAME);
+const readCatalog = (file: string): Catalog => JSON.parse(NodeFS.readFileSync(file, "utf8"));
+
+function keysByMessage(catalog: Catalog): Map<string, string[]> {
+  const keys = new Map<string, string[]>();
+  for (const [key, message] of Object.entries(catalog)) {
+    const text = rename(JSON.stringify(message));
+    keys.set(text, [...(keys.get(text) ?? []), key]);
+  }
+  return keys;
+}
+
+const catalogsBefore = new Map(
+  TRANSLATED_APPS.map((app) => {
+    const directory = NodePath.join(root, app, "src/i18n/translations");
+    const files = NodeFS.readdirSync(directory).filter((name) => name.endsWith(".json"));
+    return [
+      app,
+      new Map(
+        files.map((name) => {
+          const file = NodePath.join(directory, name);
+          return [file, readCatalog(file)] as const;
+        }),
+      ),
+    ] as const;
+  }),
+);
+
+const files = NodeChildProcess.spawnSync(
+  "git",
+  ["grep", "-lIz", "--untracked", UPSTREAM_NAME, "--", ...PATHS],
+  { cwd: root, encoding: "utf8" },
+)
+  .stdout.split("\0")
+  .filter(Boolean);
+for (const name of files) {
+  const file = NodePath.join(root, name);
+  NodeFS.writeFileSync(file, rename(NodeFS.readFileSync(file, "utf8")));
+}
+console.log(`Renamed ${files.length} files.`);
+
+const run = NodeUtil.promisify(NodeChildProcess.execFile);
+
+async function moveTranslations(app: string, before: ReadonlyMap<string, Catalog>) {
+  const cwd = NodePath.join(root, app);
+  await run(process.execPath, ["node_modules/gt/bin/main.js", "generate"], { cwd });
+  const englishFile = NodePath.join(cwd, "src/i18n/translations/en.json");
+  const previousKeys = keysByMessage(before.get(englishFile) ?? {});
+  const currentKeys = keysByMessage(readCatalog(englishFile));
+  let moved = 0;
+  for (const [file, previous] of before) {
+    const current = readCatalog(file);
+    for (const [text, keys] of currentKeys) {
+      const added = keys.filter((key) => !(key in previous));
+      const retired = (previousKeys.get(text) ?? []).filter((key) => !(key in current));
+      if (added.length === 0 || retired.length === 0) continue;
+      // Messages that differ only by context share their English, so they pair up in catalog order.
+      if (retired.length !== added.length) {
+        throw new Error(`${file}: cannot match the translations of ${text}`);
+      }
+      added.forEach((key, index) => {
+        const source = retired[index];
+        if (source === undefined || !(source in previous)) return;
+        current[key] = previous[source];
+        moved++;
+      });
+    }
+    NodeFS.writeFileSync(file, rename(`${JSON.stringify(current, null, 2)}\n`));
+  }
+  console.log(`${app}: moved ${moved} translations.`);
+}
+
+await Promise.all([...catalogsBefore].map(([app, before]) => moveTranslations(app, before)));
+
+const formatted = new Set([
+  ...files,
+  ...[...catalogsBefore.values()].flatMap((c) => [...c.keys()]),
+]);
+await run("vp", ["fmt", "--write", ...formatted], { cwd: root, maxBuffer: 1 << 28 });
