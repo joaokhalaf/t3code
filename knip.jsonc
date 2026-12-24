@@ -120,6 +120,7 @@
       "entry": [
         "src/epubPreviewMain.tsx!",
         "scripts/render-icons.ts",
+        "scripts/render-ascii-themes.ts",
         "scripts/warm-dep-cache.ts",
         "test/fixtures/**/*.mjs",
       ],

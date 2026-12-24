@@ -70,7 +70,7 @@ import {
   type MarkedText,
 } from "@t3tools/client-runtime/errors";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
-import { ASCII_ASTA, ASCII_CROWN } from "./asciiThemes";
+import { ASCII_ASTA, ASCII_CROWN, ASCII_GALAXY, ASCII_RIBBONS, ASCII_WHISKEY } from "./asciiThemes";
 import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
@@ -546,10 +546,16 @@ function applyContextChipVariables(root: HTMLElement, colors: ThemeColors): void
 
 export const ASCII_CROWN_THEME = environmentThemeDefinition(ASCII_CROWN);
 export const ASCII_ASTA_THEME = environmentThemeDefinition(ASCII_ASTA);
+export const ASCII_RIBBONS_THEME = environmentThemeDefinition(ASCII_RIBBONS);
+export const ASCII_GALAXY_THEME = environmentThemeDefinition(ASCII_GALAXY);
+export const ASCII_WHISKEY_THEME = environmentThemeDefinition(ASCII_WHISKEY);
 
 export const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [
   ASCII_CROWN_THEME,
   ASCII_ASTA_THEME,
+  ASCII_RIBBONS_THEME,
+  ASCII_GALAXY_THEME,
+  ASCII_WHISKEY_THEME,
   ...BUILT_IN_THEMES,
 ];
 

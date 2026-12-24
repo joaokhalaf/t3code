@@ -4,6 +4,9 @@ import type { ThemeAppearance } from "@t3tools/shared/themePalettes";
 import astaBackground from "./assets/themes/ascii-asta.webp";
 import astaLightBackground from "./assets/themes/ascii-asta-light.webp";
 import crownBackground from "./assets/themes/ascii-crown.webp";
+import galaxyBackground from "./assets/themes/ascii-galaxy.webp";
+import ribbonsBackground from "./assets/themes/ascii-ribbons.webp";
+import whiskeyBackground from "./assets/themes/ascii-whiskey.webp";
 
 const INK = {
   sidebar: "#070809",
@@ -21,11 +24,12 @@ const INK = {
 } as const;
 
 // The picture fills an empty chat and dims once there are messages to read over it. The composer is
-// solid, so the picture never runs behind the text being typed.
+// solid, and the header and headline carry a shade of their own, so letters never run into text.
 const backdropCss = (root: string, base: string, card: string, line: string, dim: string) => `
-${root} [data-workspace-area="conversation"], ${root} [data-chat-column], ${root} [data-empty-home] { background: ${base} var(--theme-background-image) center / cover no-repeat !important; }
+${root} [data-workspace-area="conversation"], ${root} [data-chat-column], ${root} [data-empty-home] { background: linear-gradient(${base}, transparent 7rem), ${base} var(--theme-background-image) center / cover no-repeat !important; }
 ${root} [data-chat-column] [data-workspace-area="conversation"], ${root} [data-chat-column] [data-chat-header] { background: transparent !important; }
 ${root} [data-chat-column]:has([data-timeline-row-kind]) { background: linear-gradient(${dim}, ${dim}), ${base} var(--theme-background-image) center / cover no-repeat !important; }
+${root} [data-chat-composer-stack] :is(h1, h1 ~ p), ${root} [data-empty-home] [data-slot="empty-header"] { text-shadow: 0 0 0.25rem ${base}, 0 0 0.75rem ${base}, 0 0 1.5rem ${base}, 0 0 2.5rem ${base}; }
 ${root} [data-chat-composer-stack] { --glass-opacity: 100%; }
 ${root} [data-slot="composer-context-strip"] { border-radius: 0 0 1rem 1rem; }
 ${root} [data-thread-details-card] { background: ${card} !important; border-color: ${line} !important; backdrop-filter: blur(18px); }
@@ -45,23 +49,42 @@ const LIGHT_BACKDROP_CSS = backdropCss(
   "rgb(250 251 253 / 80%)",
 );
 
-export const ASCII_CROWN = {
-  id: "ascii-crown",
-  name: "ASCII Crown",
+const DARK_ASCII = {
   appearance: "dark",
   canvas: "#0a0b0d",
   accent: "#d5d9e2",
   colors: INK,
   css: DARK_BACKDROP_CSS,
+} as const satisfies Omit<EnvironmentTheme, "id" | "name">;
+
+export const ASCII_CROWN = {
+  ...DARK_ASCII,
+  id: "ascii-crown",
+  name: "ASCII Crown",
+} as const satisfies EnvironmentTheme;
+
+export const ASCII_RIBBONS = {
+  ...DARK_ASCII,
+  id: "ascii-ribbons",
+  name: "ASCII Ribbons",
+} as const satisfies EnvironmentTheme;
+
+export const ASCII_GALAXY = {
+  ...DARK_ASCII,
+  id: "ascii-galaxy",
+  name: "ASCII Galaxy",
+} as const satisfies EnvironmentTheme;
+
+export const ASCII_WHISKEY = {
+  ...DARK_ASCII,
+  id: "ascii-whiskey",
+  name: "ASCII Whiskey",
 } as const satisfies EnvironmentTheme;
 
 export const ASCII_ASTA = {
+  ...DARK_ASCII,
   id: "ascii-asta",
   name: "ASCII Asta",
-  appearance: "dark",
-  canvas: "#0a0b0d",
-  accent: "#d5d9e2",
-  colors: INK,
   variants: {
     light: {
       canvas: "#f4f5f7",
@@ -124,6 +147,9 @@ export const ASCII_ASTA = {
 const BACKGROUNDS: Readonly<Record<string, Readonly<Record<ThemeAppearance, string>>>> = {
   [ASCII_CROWN.id]: { dark: crownBackground, light: crownBackground },
   [ASCII_ASTA.id]: { dark: astaBackground, light: astaLightBackground },
+  [ASCII_RIBBONS.id]: { dark: ribbonsBackground, light: ribbonsBackground },
+  [ASCII_GALAXY.id]: { dark: galaxyBackground, light: galaxyBackground },
+  [ASCII_WHISKEY.id]: { dark: whiskeyBackground, light: whiskeyBackground },
 };
 
 /** The picture that ships with a built-in theme. */

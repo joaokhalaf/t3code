@@ -22,6 +22,7 @@
     "gt.config.json",
     "test",
     "scripts/render-icons.ts",
+    "scripts/render-ascii-themes.ts",
     "scripts/verify-built-boot.ts",
     "scripts/verify-eager-chunks.ts",
     "scripts/warm-dep-cache.ts",
