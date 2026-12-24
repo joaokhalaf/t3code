@@ -24,18 +24,31 @@ describe("thread details items", () => {
       context: false,
       repositories: false,
     },
-  ])("resolves Usage and Context from overrides and the retired Labs flag: %o", (row) => {
+  ])(
+    "shows Usage unless hidden, and Context from overrides and the retired Labs flag: %o",
+    (row) => {
+      const visibility = resolveThreadDetailsVisibility({
+        threadDetailsItems: row.items,
+        threadDetailsUsageEnabled: row.legacy,
+      });
+      expect(visibility.usage).toBe(row.usage);
+      expect(visibility.context).toBe(row.context);
+      expect(visibility.servers).toBe(true);
+      expect(visibility.gitActions).toBe(false);
+      expect(visibility.branch).toBe(true);
+      expect(visibility.changes).toBe(true);
+      expect(visibility.repositories).toBe(row.repositories);
+    },
+  );
+
+  it("shows Usage limits and Now playing until someone hides them", () => {
     const visibility = resolveThreadDetailsVisibility({
-      threadDetailsItems: row.items,
-      threadDetailsUsageEnabled: row.legacy,
+      threadDetailsItems: {},
+      threadDetailsUsageEnabled: false,
     });
-    expect(visibility.usage).toBe(row.usage);
-    expect(visibility.context).toBe(row.context);
-    expect(visibility.servers).toBe(true);
-    expect(visibility.gitActions).toBe(false);
-    expect(visibility.branch).toBe(true);
-    expect(visibility.changes).toBe(true);
-    expect(visibility.repositories).toBe(row.repositories);
+    expect(visibility.usage).toBe(true);
+    expect(visibility.nowPlaying).toBe(true);
+    expect(visibility.context).toBe(false);
   });
 
   it.each([{}, { gitActions: false }, { gitActions: true, repositories: false }])(
