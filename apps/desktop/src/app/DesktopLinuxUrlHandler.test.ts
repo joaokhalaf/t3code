@@ -38,7 +38,7 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "K Code (Alpha)",
+    displayName: "K Code",
     linuxDesktopEntryName: "com.t3tools.T3Code.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
@@ -311,7 +311,7 @@ describe("DesktopLinuxUrlHandler", () => {
       const entry = recorded.files.find(({ path }) => path.endsWith(".desktop"))?.content ?? "";
       const command = /^Exec=(\S+)/mu.exec(entry)?.[1];
       assert.match(command ?? "", /^\/[^"]*\/[^/"]+$/u);
-      assert.notEqual(command, "/opt/T3");
+      assert.notEqual(command, "/opt/K");
       assert.equal(recorded.links[0]?.target, process.execPath);
       assert.deepEqual(recorded.renames, [{ from: recorded.links[0]?.path, to: command }]);
     }).pipe(
