@@ -17,7 +17,10 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 
 import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import { sendingTelemetryTier } from "@t3tools/contracts/server";
-import type { ServerSettings as Settings } from "@t3tools/contracts/settings";
+import {
+  DEFAULT_TELEMETRY_TIER,
+  type ServerSettings as Settings,
+} from "@t3tools/contracts/settings";
 
 import * as ServerConfig from "../config.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
@@ -89,7 +92,8 @@ const sentBy = <E>(
               Layer.succeed(HostProcess.Architecture, "arm64"),
               Layer.succeed(HttpClient.HttpClient, client),
               ManagedPolicy.layerTest(policy),
-              ServerSettings.layerTest(settings),
+              // K Code ships with telemetry off, so these opt in unless a test says otherwise.
+              ServerSettings.layerTest({ telemetryTier: "minimal", ...settings }),
             ),
           ),
         ),
@@ -119,6 +123,20 @@ const TURN = {
 };
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService", (it) => {
+  it.effect("sends nothing until someone opts in", () =>
+    Effect.gen(function* () {
+      const batches = yield* sentBy(
+        (analytics) =>
+          Effect.gen(function* () {
+            yield* analytics.record("feature.used", { feature: "terminal.open" });
+            yield* analytics.flush;
+          }),
+        { settings: { telemetryTier: DEFAULT_TELEMETRY_TIER } },
+      );
+      assert.deepEqual(batches, []);
+    }),
+  );
+
   it.effect("Minimal keeps only the listed fields and sends them in batches of one tier", () =>
     Effect.gen(function* () {
       const batches = yield* sentBy((analytics) =>

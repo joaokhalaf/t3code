@@ -272,8 +272,8 @@ describe("DesktopLifecycle", () => {
         Effect.provideService(HostProcess.Arguments, [
           "/opt/K Code/t3code",
           "--no-sandbox",
-          "T3CODE://pair?token=spent",
-          "t3code://new?prompt=hello",
+          "KCODE://pair?token=spent",
+          "kcode://new?prompt=hello",
         ]),
       );
 

@@ -16,7 +16,13 @@ export const browserApiCorsAllowedHeaders = [
 ] as const;
 export const browserApiCorsExposedHeaders = ["etag", "content-range", "content-encoding"] as const;
 
-export const DESKTOP_RENDERER_ORIGINS = ["t3code://app", "t3code-dev://app"] as const;
+export const DESKTOP_RENDERER_ORIGINS = [
+  "kcode://app",
+  "kcode-dev://app",
+  // The upstream desktop app can connect to this server as a remote environment.
+  "t3code://app",
+  "t3code-dev://app",
+] as const;
 
 /** MCP refuses every browser Origin with 403, so the browser CORS layer must not answer for it. */
 export const MCP_HTTP_PATH = "/mcp";
