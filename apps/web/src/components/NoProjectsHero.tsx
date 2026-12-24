@@ -4,6 +4,7 @@ import { MessageSquareDashedIcon, PlusIcon } from "lucide-react";
 
 import { openCommandPalette } from "../commandPaletteBus";
 import { isElectron } from "../env";
+import { useClientSettings } from "../hooks/useSettings";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { Button } from "./ui/button";
@@ -13,6 +14,7 @@ import { WorkspacePageHeader } from "./WorkspacePageHeader";
 
 export function NoProjectsHero() {
   const gt = useGT();
+  const headline = useClientSettings((settings) => settings.heroHeadline);
   const contentArea = workspaceAreaProps("home", 1, gt`Home`);
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const { scratchEnvironmentId, startScratchThread } = useScratchProject();
@@ -30,9 +32,7 @@ export function NoProjectsHero() {
         <Empty size="hero" className="flex-1">
           <div className="w-full max-w-lg px-8 py-12">
             <EmptyHeader className="max-w-none">
-              <EmptyTitle>
-                <T>What should we work on?</T>
-              </EmptyTitle>
+              <EmptyTitle>{headline === "" ? <T>What should we work on?</T> : headline}</EmptyTitle>
               <EmptyDescription>
                 {scratchTargetEnvironmentId === null
                   ? gt`Add a project to start your first thread.`

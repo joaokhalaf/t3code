@@ -371,6 +371,12 @@ const SETTINGS_SEARCH_ITEMS = [
     targetId: "appearance",
   },
   {
+    id: "hero-headline",
+    title: msg("New thread headline"),
+    to: "/settings/appearance",
+    searchTerms: [msg("home start greeting title phrase")],
+  },
+  {
     // Prefixed because the slider control already owns the `appearance-contrast` id.
     id: "setting-appearance-contrast",
     title: msg("Contrast"),

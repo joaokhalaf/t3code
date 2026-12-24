@@ -52,6 +52,29 @@
         // Keep this small boot-time copy in sync with the built-in palettes so
         // the selected theme is visible before the app has mounted.
         const BUILT_IN_THEME_PALETTES = {
+          // The first appearance listed is the theme's own.
+          "ascii-crown": {
+            dark: {
+              background: "#0a0b0d",
+              foreground: "#eceef2",
+              accent: "#d5d9e2",
+              chrome: "#070809",
+            },
+          },
+          "ascii-asta": {
+            dark: {
+              background: "#0a0b0d",
+              foreground: "#eceef2",
+              accent: "#d5d9e2",
+              chrome: "#070809",
+            },
+            light: {
+              background: "#f4f5f7",
+              foreground: "#17191e",
+              accent: "#2b2f38",
+              chrome: "#eceef1",
+            },
+          },
           "t3-chat": {
             light: {
               background: "oklch(0.982446 0.010114 325.653)",
@@ -133,6 +156,8 @@
           "system",
           "light",
           "dark",
+          "ascii-crown",
+          "ascii-asta",
           "t3-chat",
           "grove",
           "ocean",
@@ -219,7 +244,11 @@
         };
 
         try {
-          const storedTheme = window.localStorage.getItem("t3code:theme");
+          let storedTheme = window.localStorage.getItem("t3code:theme");
+          if (storedTheme === null) {
+            storedTheme = "ascii-crown";
+            window.localStorage.setItem("t3code:theme", storedTheme);
+          }
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const LEGACY_THEME_IDS = {
             "t3-chat-dark": "t3-chat",
@@ -248,7 +277,9 @@
             themeModes !== null;
           const theme = isKnownTheme && storedTheme ? storedTheme : "system";
           const isThemed = isKnownTheme && themeModes !== null;
-          const baseAppearance = customTheme ? customTheme.appearance : "light";
+          const baseAppearance = customTheme
+            ? customTheme.appearance
+            : (builtInModes?.[0] ?? "light");
           const systemMode = prefersDark ? "dark" : "light";
           const storedAppearanceMode = window.localStorage.getItem(
             THEME_APPEARANCE_MODE_STORAGE_KEY,

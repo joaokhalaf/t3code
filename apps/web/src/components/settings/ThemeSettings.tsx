@@ -23,6 +23,8 @@ import {
   type ThemeAppearance,
   type ThemeDefinition,
   type ThemeHalves,
+  ASCII_ASTA_THEME,
+  ASCII_CROWN_THEME,
   T3_CHAT_THEME,
   EMBER_THEME,
   GROVE_THEME,
@@ -57,6 +59,8 @@ import { ThemeWireframe } from "./ThemeWireframe";
 import { T, useGT, plural, part } from "gt-react";
 
 const MAINTAINER_THEMES: ReadonlyArray<ThemeDefinition> = [
+  ASCII_CROWN_THEME,
+  ASCII_ASTA_THEME,
   T3_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,

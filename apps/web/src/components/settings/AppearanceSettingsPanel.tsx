@@ -10,6 +10,7 @@ import {
   type EnvironmentIdentificationMode,
   MAX_APPEARANCE_CONTRAST,
   MAX_GLASS_OPACITY,
+  MAX_HERO_HEADLINE_LENGTH,
   MAX_PANEL_ANIMATION_DURATION_MS,
   MIN_APPEARANCE_CONTRAST,
   MIN_GLASS_OPACITY,
@@ -25,6 +26,7 @@ import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { useTheme } from "../../hooks/useTheme";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { DraftInput } from "../ui/draft-input";
 import { Switch } from "../ui/switch";
 import { ThemeLibrary } from "./ThemeSettings";
 import {
@@ -176,6 +178,32 @@ export function AppearanceSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection id="appearance-interface" title={gt`Interface`}>
+        <SettingsRow
+          {...searchableSetting("hero-headline")}
+          description={gt`Shown when you start a thread. Leave it empty for the standard question.`}
+          resetAction={
+            settings.heroHeadline !== DEFAULT_UNIFIED_SETTINGS.heroHeadline ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset headline to default`}
+                onClick={() =>
+                  updateSettings({ heroHeadline: DEFAULT_UNIFIED_SETTINGS.heroHeadline })
+                }
+              />
+            ) : null
+          }
+          control={
+            <DraftInput
+              nativeInput
+              size="sm"
+              className="w-full sm:w-64"
+              aria-label={gt`New thread headline`}
+              maxLength={MAX_HERO_HEADLINE_LENGTH}
+              value={settings.heroHeadline}
+              onCommit={(next) => updateSettings({ heroHeadline: next.trim() })}
+            />
+          }
+        />
+
         <SettingsRow
           {...searchableSetting("setting-appearance-contrast")}
           description={gt`Adjust the contrast of colors and borders across the interface.`}

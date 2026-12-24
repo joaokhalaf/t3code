@@ -2,6 +2,9 @@ import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
 import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
+import type { ThemeAppearance } from "@t3tools/shared/themePalettes";
+
+import { builtInThemeBackground } from "./asciiThemes";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";
 import { localEnvironmentIdAtom } from "./state/primaryEnvironment";
@@ -14,6 +17,7 @@ const RETRY_DELAYS_MS = [1_000, 2_000, 4_000, 8_000];
 
 // The editor's draft preview replaces the root's theme id, so retries track this instead.
 let appliedThemeId: string | undefined;
+let appliedAppearance: ThemeAppearance = "light";
 let shownKey: string | null = null;
 let loading: AbortController | null = null;
 let objectUrl: string | null = null;
@@ -23,7 +27,7 @@ function show(nextUrl: string | null): void {
   if (nextUrl === null) root.style.removeProperty(THEME_BACKGROUND_VARIABLE);
   else root.style.setProperty(THEME_BACKGROUND_VARIABLE, `url("${nextUrl}")`);
   if (objectUrl !== null) URL.revokeObjectURL(objectUrl);
-  objectUrl = nextUrl;
+  objectUrl = nextUrl?.startsWith("blob:") ? nextUrl : null;
 }
 
 async function loadBackground(
@@ -55,9 +59,22 @@ async function loadBackground(
  * Sets `--theme-background-image` to the image published beside `themeId`, or clears it.
  * The image is copied into a blob URL once per revision, so the signed URL may expire.
  */
-export function applyThemeBackground(themeId: string | undefined): void {
+export function applyThemeBackground(
+  themeId: string | undefined,
+  appearance: ThemeAppearance = "light",
+): void {
   if (typeof document === "undefined") return;
   appliedThemeId = themeId;
+  appliedAppearance = appearance;
+  const bundled = builtInThemeBackground(themeId, appearance);
+  if (bundled !== null) {
+    if (shownKey === bundled) return;
+    shownKey = bundled;
+    loading?.abort();
+    loading = null;
+    show(bundled);
+    return;
+  }
   const environmentId = appAtomRegistry.get(localEnvironmentIdAtom);
   // A saved theme wins its id over a published one, so the published image is not its.
   const revision =
@@ -113,7 +130,7 @@ export function applyThemeBackground(themeId: string | undefined): void {
  * Coming back online retries a download that failed; a shown image is left alone.
  */
 export function startThemeBackground(): () => void {
-  const reapply = () => applyThemeBackground(appliedThemeId);
+  const reapply = () => applyThemeBackground(appliedThemeId, appliedAppearance);
   const unsubscribe = subscribeAtomChanges(themeServerEnvironmentThemesAtom, reapply);
   window.addEventListener("online", reapply);
   return () => {

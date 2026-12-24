@@ -81,6 +81,7 @@ export function DraftHeroHeadline({
   activeProjectTitle,
 }: DraftHeroHeadlineProps) {
   const gt = useGT();
+  const headline = useClientSettings((settings) => settings.heroHeadline);
   const projects = useProjects();
   const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const { environments } = useEnvironments();
@@ -249,7 +250,19 @@ export function DraftHeroHeadline({
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
-      {hasResolvedProject && !isScratchDraft ? (
+      {headline !== "" ? (
+        <>
+          <h1
+            dir="auto"
+            className="w-full text-center font-normal text-2xl text-balance text-foreground tracking-tight sm:text-3xl"
+          >
+            {headline}
+          </h1>
+          <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
+            {projectSelector}
+          </p>
+        </>
+      ) : hasResolvedProject && !isScratchDraft ? (
         <DraftHeroProjectHeading projectName={resolvedProjectTitle ?? gt`Choose a project`}>
           {projectSelector}
         </DraftHeroProjectHeading>
@@ -266,7 +279,7 @@ export function DraftHeroHeadline({
           )}
         </h1>
       )}
-      {scratchWorkspaceRoot === null ? null : (
+      {scratchWorkspaceRoot === null || (headline !== "" && isScratchDraft) ? null : (
         <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
           {isScratchDraft ? projectSelector : orStartWithoutProject}
         </p>
