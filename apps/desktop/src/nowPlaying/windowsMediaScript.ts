@@ -31,7 +31,9 @@ function Read-Artwork($reference) {
 }
 $manager = Wait-Operation ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager])
 $track = ''; $artwork = $null; $artworkReads = 0; $last = ''
-$pending = [Console]::In.ReadLineAsync()
+# [Console]::In blocks even in ReadLineAsync, so read the stream directly.
+$commands = New-Object System.IO.StreamReader ([Console]::OpenStandardInput())
+$pending = $commands.ReadLineAsync()
 while ($true) {
   $line = 'null'
   try {
@@ -76,7 +78,7 @@ while ($true) {
         }
       } catch {}
     }
-    $pending = [Console]::In.ReadLineAsync()
+    $pending = $commands.ReadLineAsync()
   }
 }
 `;
