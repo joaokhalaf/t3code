@@ -18,6 +18,9 @@ const DEPENDENCIES = [
   "scripts",
 ];
 
+// K Code's own text. Upstream's edits to its version of these say nothing about ours.
+const KEPT = ["README.md", "TRADEMARK.md"];
+
 function git(args: ReadonlyArray<string>, cwd = root): string {
   return NodeChildProcess.execFileSync("git", args, {
     cwd,
@@ -28,7 +31,7 @@ function git(args: ReadonlyArray<string>, cwd = root): string {
 }
 
 /** Commits `source` as K Code would hold it, without touching any branch. */
-function rebranded(source: string, directory: string): string {
+function rebranded(source: string, ours: string, directory: string): string {
   const checkout = NodePath.join(directory, source);
   git(["worktree", "add", "--detach", "--no-checkout", checkout, source]);
   try {
@@ -47,6 +50,7 @@ function rebranded(source: string, directory: string): string {
       [NodePath.join(root, "scripts/rebrand.ts"), checkout],
       { stdio: "inherit" },
     );
+    git(["checkout", "--quiet", ours, "--", ...KEPT], checkout);
     git(["add", "--update"], checkout);
     const tree = git(["write-tree"], checkout);
     return git(["commit-tree", tree, "-m", `Rebranded ${source}`]);
@@ -69,8 +73,8 @@ if (base === upstream) {
 const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "kcode-sync-"));
 try {
   const ours = git(["rev-parse", "HEAD"]);
-  const baseCommit = rebranded(base, directory);
-  const theirs = rebranded(upstream, directory);
+  const baseCommit = rebranded(base, ours, directory);
+  const theirs = rebranded(upstream, ours, directory);
   const merge = NodeChildProcess.spawnSync(
     "git",
     [
