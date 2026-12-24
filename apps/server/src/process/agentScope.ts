@@ -40,14 +40,18 @@ export function ownedAgentSlice(stateDir: string): string {
 const GiB = 1024 ** 3;
 
 /**
- * Agents leave about 6 GB free before throttling and 4 GB before an OOM kill (at
- * least half and three quarters of RAM go to agents) so the server and sshd keep
- * working. Without swap, MemoryHigh stalls every agent and never reaches the kill.
+ * Leaves about 6 GB free before throttling and 4 GB before an OOM kill, for the server and sshd;
+ * less on small hosts, and on WSL, which has no desktop. Memory left idle at MemoryHigh costs
+ * agents about 4x in speed. Without swap, MemoryHigh stalls them and never reaches the kill.
  */
-function agentSliceMemoryLimits(totalBytes: number, hasSwap: boolean) {
+function agentSliceMemoryLimits(totalBytes: number, hasSwap: boolean, isWsl: boolean) {
+  const reserve = (most: number, share: number, least: number) =>
+    isWsl ? Math.min(most, Math.max(least, Math.ceil(totalBytes * share))) : most;
   return {
-    high: hasSwap ? Math.max(totalBytes - 6 * GiB, Math.floor(totalBytes / 2)) : "infinity",
-    max: Math.max(totalBytes - 4 * GiB, Math.floor(totalBytes * 0.75)),
+    high: hasSwap
+      ? Math.max(totalBytes - reserve(6 * GiB, 0.25, 2.5 * GiB), Math.floor(totalBytes / 2))
+      : "infinity",
+    max: Math.max(totalBytes - reserve(4 * GiB, 0.15, 1.5 * GiB), Math.floor(totalBytes * 0.75)),
   };
 }
 
@@ -307,6 +311,11 @@ export const make = Effect.gen(function* () {
       Effect.map((text) => /^SwapTotal:\s*0 kB$/m.exec(text) === null),
       Effect.orElseSucceed(() => true),
     );
+    // Services started by systemd lack WSL_DISTRO_NAME; the kernel release does not.
+    const isWsl = yield* fileSystem.readFileString("/proc/sys/kernel/osrelease").pipe(
+      Effect.map((release) => release.toLowerCase().includes("microsoft")),
+      Effect.orElseSucceed(() => false),
+    );
     let appliedTotal: number | undefined;
     let appliedHasSwap: boolean | undefined;
     const memoryLimitsLock = yield* Semaphore.make(1);
@@ -315,7 +324,7 @@ export const make = Effect.gen(function* () {
         const total = totalMemoryBytes();
         const hasSwap = yield* readHasSwap;
         if (total === appliedTotal && hasSwap === appliedHasSwap) return;
-        const limits = agentSliceMemoryLimits(total, hasSwap);
+        const limits = agentSliceMemoryLimits(total, hasSwap, isWsl);
         const applied = yield* setProperties(AGENT_SLICE, [
           `MemoryHigh=${limits.high}`,
           `MemoryMax=${limits.max}`,
@@ -339,7 +348,7 @@ export const make = Effect.gen(function* () {
     );
     yield* Effect.logInfo("Agent scopes are on", {
       slice: AGENT_SLICE,
-      ...agentSliceMemoryLimits(totalMemoryBytes(), yield* readHasSwap),
+      ...agentSliceMemoryLimits(totalMemoryBytes(), yield* readHasSwap, isWsl),
       oomPolicy: supportsOomPolicy,
     });
     return {

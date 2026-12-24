@@ -49,11 +49,15 @@ const withFakeSystemd = <A, E>(
   {
     oomPolicy = true,
     leftovers = false,
+    kernelRelease = "6.8.0-generic",
+    totalMemory = 16 * GiB,
     liveOwner = false,
     slow = false,
   }: {
     readonly oomPolicy?: boolean;
     readonly leftovers?: boolean;
+    readonly kernelRelease?: string;
+    readonly totalMemory?: number;
     readonly liveOwner?: boolean;
     /** Every systemd call takes a second on the test clock, which runs alongside `body`. */
     readonly slow?: boolean;
@@ -71,7 +75,7 @@ const withFakeSystemd = <A, E>(
     const firstCall = yield* Deferred.make<void>();
     const failingVerbs = new Set<string>();
     const oomdKills = new Set<string>();
-    const memory = { total: 16 * GiB, swapKb: 2 * 1024 ** 2 };
+    const memory = { total: totalMemory, swapKb: 2 * 1024 ** 2 };
     const output = (stdout: string, code = 0): ProcessRunner.ProcessRunOutput => ({
       stdout,
       stderr: "",
@@ -131,6 +135,7 @@ const withFakeSystemd = <A, E>(
             if (path === "/proc/meminfo") {
               return `MemTotal:       16384 kB\nSwapTotal:      ${memory.swapKb} kB\n`;
             }
+            if (path === "/proc/sys/kernel/osrelease") return kernelRelease;
             const target = path.replace("/sys/fs/cgroup", cgroupRoot);
             return NodeFS.existsSync(target) ? NodeFS.readFileSync(target, "utf8") : "";
           }),
@@ -495,6 +500,24 @@ describe("AgentScope service", () => {
         yield* launch;
         expect(memoryLimits().at(-1)).toEqual(["MemoryHigh=infinity", `MemoryMax=${18 * GiB}`]);
       }),
+    ),
+  );
+
+  it.effect.each([
+    { totalGiB: 4, high: 2, max: 3 },
+    { totalGiB: 10, high: 7.5, max: 8.5 },
+    { totalGiB: 40, high: 34, max: 36 },
+  ])("leaves agents most of a $totalGiB GB WSL VM", ({ totalGiB, high, max }) =>
+    withFakeSystemd(
+      ({ scope, calls }) =>
+        Effect.gen(function* () {
+          yield* scope.wrap({ command: "agent", args: [], name: "t", threadId: "a" });
+          const limits = calls.find(
+            ([, verb, , slice]) => verb === "set-property" && slice === "app-t3code-agents.slice",
+          );
+          expect(limits?.slice(4)).toEqual([`MemoryHigh=${high * GiB}`, `MemoryMax=${max * GiB}`]);
+        }),
+      { kernelRelease: "6.18.58.1-microsoft-standard-WSL2", totalMemory: totalGiB * GiB },
     ),
   );
 
