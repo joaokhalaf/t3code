@@ -18,9 +18,9 @@
   <a href="./docs/README.md">Documentação</a>
 </p>
 
-![Tela inicial do K Code com o tema ASCII Crown](./.github/readme/home.webp)
+![Tela inicial do K Code com o tema ASCII Asta escuro](./.github/readme/home.webp)
 
-<p align="center"><sub>Tema ASCII Crown. A música no painel é um exemplo.</sub></p>
+<p align="center"><sub>Tema ASCII Asta. A música no painel é um exemplo.</sub></p>
 
 O K Code roda os agentes que você já usa no computador, como Claude Code, Codex e OpenCode, em uma interface só. Essa base vem do [projeto original](https://github.com/pingdotgg/t3code), da T3 Tools. Este fork muda a aparência, a tela inicial e o painel de detalhes.
 
@@ -32,9 +32,11 @@ O K Code roda os agentes que você já usa no computador, como Claude Code, Code
 - **Limites de uso à vista.** O painel de detalhes já abre com os limites da sua assinatura.
 - **Sem telemetria por padrão.** A telemetria e o envio de feedback dos agentes para a T3 Tools começam desligados.
 
-| Tema Asta, claro                                                              | Título e temas nos ajustes                                                 |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![Tela inicial com o tema ASCII Asta claro](./.github/readme/asta-light.webp) | ![Ajustes de aparência com os temas ASCII](./.github/readme/settings.webp) |
+| Tema Asta, claro                                                              | Tema Crown                                                          |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![Tela inicial com o tema ASCII Asta claro](./.github/readme/asta-light.webp) | ![Tela inicial com o tema ASCII Crown](./.github/readme/crown.webp) |
+
+![Ajustes de aparência com os temas ASCII e o título da tela inicial](./.github/readme/settings.webp)
 
 ## Instalar
 
