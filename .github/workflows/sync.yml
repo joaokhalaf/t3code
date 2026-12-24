@@ -3,7 +3,7 @@ name: Sync
 # Keeps main level with the original project. Nothing is ever sent there: every write is to this repository.
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 concurrency:
