@@ -18,11 +18,14 @@ const PATHS = [
   "apps/mobile-nitro",
   "apps/server",
   "apps/web",
+  // This test reads the prompts the server sends.
+  "evals/mcp-tool-use/run.test.ts",
   "oxlint-plugin-t3code",
   "packages",
   "scripts",
   ":!scripts/rebrand.ts",
-  // Names the original app on purpose.
+  // Name the original app on purpose.
+  ":!scripts/sync-upstream.ts",
   ":!apps/desktop/src/app/DesktopUserData.test.ts",
   ":!**/translations/*.json",
 ];
