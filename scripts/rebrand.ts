@@ -17,6 +17,7 @@ const PATHS = [
   "apps/mobile-nitro",
   "apps/server",
   "apps/web",
+  "oxlint-plugin-t3code",
   "packages",
   "scripts",
   ":!scripts/rebrand.ts",
