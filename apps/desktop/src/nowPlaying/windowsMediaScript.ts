@@ -1,7 +1,6 @@
-// Runs in Windows PowerShell 5.1, the only stock runtime that loads WinRT types. Prints one JSON line
-// per change to the system's current media session, `null` when nothing plays, and reads one command
-// per line. A closed stdin ends it, so it never outlives the app. Spotify publishes the artwork a
-// moment after the title, so each new track reads it a few times.
+// For Windows PowerShell 5.1, the only stock runtime that loads WinRT types. Prints one JSON line per
+// change and reads one command per line; a closed stdin ends it. Spotify publishes the artwork after
+// the title, so each track reads it a few times, through reflection because the stream is untyped COM.
 export const windowsMediaScript = `
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
@@ -16,15 +15,19 @@ function Wait-Operation($operation, [type]$type) {
   if (-not $task.Wait(3000)) { throw 'timeout' }
   $task.Result
 }
+$asStream = [System.IO.WindowsRuntimeStreamExtensions].GetMethods() | Where-Object {
+  $_.Name -eq 'AsStreamForRead' -and $_.GetParameters().Count -eq 1
+} | Select-Object -First 1
 function Read-Artwork($reference) {
   if ($null -eq $reference) { return $null }
   $source = Wait-Operation ($reference.OpenReadAsync()) ([Windows.Storage.Streams.IRandomAccessStreamWithContentType])
+  $stream = $asStream.Invoke($null, @($source))
   try {
-    if ($source.Size -eq 0 -or $source.Size -gt 2MB) { return $null }
+    if ($stream.Length -eq 0 -or $stream.Length -gt 2MB) { return $null }
     $buffer = New-Object System.IO.MemoryStream
-    [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($source).CopyTo($buffer)
+    $stream.CopyTo($buffer)
     [Convert]::ToBase64String($buffer.ToArray())
-  } finally { $source.Dispose() }
+  } finally { $stream.Dispose() }
 }
 $manager = Wait-Operation ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager])
 $track = ''; $artwork = $null; $artworkReads = 0; $last = ''
