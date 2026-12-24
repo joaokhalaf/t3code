@@ -17,6 +17,8 @@
         ".github/scripts/pr-limits.cjs",
         ".github/scripts/test-delta.cjs",
       ],
+      // The upstream workflows are kept for merges, so what they run still counts as used.
+      "github-actions": { "config": [".github/{workflows,upstream-workflows}/*.yml"] },
       "vite": { "entry": [".github/**/*.test.cjs"] },
       "vitest": { "entry": [".github/**/*.test.cjs"] },
     },
@@ -44,6 +46,8 @@
         // e2e loads its config and the scenarios by path, and starts the app script.
         "e2e.config.ts",
         "prove-scenario.ts",
+        // Run by hand after each upstream merge, like apps/web/scripts/render-icons.ts.
+        "rebrand.ts",
         "scenarios/*.ts",
         "setup-worktree.ts",
         "sign-macos.ts",
@@ -112,7 +116,12 @@
     "apps/web": {
       // Worktree setup (scripts/setup-worktree.ts) runs this directly, and evidence
       // fixtures run under node.
-      "entry": ["src/epubPreviewMain.tsx!", "scripts/warm-dep-cache.ts", "test/fixtures/**/*.mjs"],
+      "entry": [
+        "src/epubPreviewMain.tsx!",
+        "scripts/render-icons.ts",
+        "scripts/warm-dep-cache.ts",
+        "test/fixtures/**/*.mjs",
+      ],
       // UI component modules are copied and adapted as cohesive sets. Keep their
       // named subcomponents even before they have callers; the file audit still
       // reports an entire component module when nothing imports it.

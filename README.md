@@ -75,7 +75,7 @@ node apps/web/scripts/render-icons.ts
 
 Os workflows originais ficam em `.github/upstream-workflows`, que o GitHub ignora. O K Code usa só dois: `ci.yml` e `release.yml`.
 
-A versão anterior deste fork, chamada Parade, está na branch [`parade-legacy`](https://github.com/joaokhalaf/t3code/tree/parade-legacy).
+A versão anterior deste fork, chamada Parade, está na branch [`parade`](https://github.com/joaokhalaf/t3code/tree/parade). A `main` antiga ficou em [`parade-legacy`](https://github.com/joaokhalaf/t3code/tree/parade-legacy).
 
 ## Licença e créditos
 

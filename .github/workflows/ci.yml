@@ -52,17 +52,17 @@ jobs:
           - name: web 3
             run: vp run --filter @t3tools/web test --shard 3/3
           - name: server 1
-            run: vp run test:cached -- --shard 1/6 --concurrency 4
+            run: vp run test:cached -- --shard 1/6 --concurrency 4 apps/server
           - name: server 2
-            run: vp run test:cached -- --shard 2/6 --concurrency 4
+            run: vp run test:cached -- --shard 2/6 --concurrency 4 apps/server
           - name: server 3
-            run: vp run test:cached -- --shard 3/6 --concurrency 4
+            run: vp run test:cached -- --shard 3/6 --concurrency 4 apps/server
           - name: server 4
-            run: vp run test:cached -- --shard 4/6 --concurrency 4
+            run: vp run test:cached -- --shard 4/6 --concurrency 4 apps/server
           - name: server 5
-            run: vp run test:cached -- --shard 5/6 --concurrency 4
+            run: vp run test:cached -- --shard 5/6 --concurrency 4 apps/server
           - name: server 6
-            run: vp run test:cached -- --shard 6/6 --concurrency 4
+            run: vp run test:cached -- --shard 6/6 --concurrency 4 apps/server
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:

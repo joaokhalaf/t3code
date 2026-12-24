@@ -26,7 +26,13 @@ const PATHS = [
 
 type Catalog = Record<string, unknown>;
 
-const rename = (text: string) => text.replaceAll(UPSTREAM_NAME, NAME);
+// Links and form bodies carry the name with its space encoded.
+const rename = (text: string) =>
+  [" ", "%20", "+"].reduce(
+    (renamed, space) =>
+      renamed.replaceAll(UPSTREAM_NAME.replace(" ", space), NAME.replace(" ", space)),
+    text,
+  );
 const readCatalog = (file: string): Catalog => JSON.parse(NodeFS.readFileSync(file, "utf8"));
 
 function keysByMessage(catalog: Catalog): Map<string, string[]> {
