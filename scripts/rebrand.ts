@@ -21,6 +21,8 @@ const PATHS = [
   "packages",
   "scripts",
   ":!scripts/rebrand.ts",
+  // Names the original app on purpose.
+  ":!apps/desktop/src/app/DesktopUserData.test.ts",
   ":!**/translations/*.json",
 ];
 
