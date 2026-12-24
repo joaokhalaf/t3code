@@ -26,17 +26,21 @@ O K Code roda os agentes que você já usa no computador, como Claude Code, Code
 
 ## O que muda
 
-- **Temas ASCII.** Crown (escuro) é o tema da primeira abertura. Asta tem versão clara e escura. Os dois ficam em Settings → Appearance, junto dos temas originais.
+- **Temas ASCII.** São cinco: Crown, Asta, Ribbons, Galaxy e Whiskey. Crown é o tema da primeira abertura, e Asta tem também uma versão clara. Todos ficam em Settings → Appearance, junto dos temas originais.
 - **Título da tela inicial.** A pergunta do início é sua: troque o texto em Settings → Appearance → New thread headline. O seletor de projeto fica logo abaixo.
 - **Player de música.** O painel de detalhes mostra o que está tocando no Windows, com capa, tempo, voltar, pausar e avançar. Ele lê a sessão de mídia do sistema, então funciona com qualquer player que apareça nos controles de mídia do Windows.
 - **Limites de uso à vista.** O painel de detalhes já abre com os limites da sua assinatura.
 - **Sem telemetria por padrão.** A telemetria e o envio de feedback dos agentes para a T3 Tools começam desligados.
 
-| Tema Asta, claro                                                              | Tema Crown                                                          |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Tela inicial com o tema ASCII Asta claro](./.github/readme/asta-light.webp) | ![Tela inicial com o tema ASCII Crown](./.github/readme/crown.webp) |
+| Ribbons                                                                 | Galaxy                                                                |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![Tela inicial com o tema ASCII Ribbons](./.github/readme/ribbons.webp) | ![Tela inicial com o tema ASCII Galaxy](./.github/readme/galaxy.webp) |
+| **Whiskey**                                                             | **Crown**                                                             |
+| ![Tela inicial com o tema ASCII Whiskey](./.github/readme/whiskey.webp) | ![Tela inicial com o tema ASCII Crown](./.github/readme/crown.webp)   |
 
-![Ajustes de aparência com os temas ASCII e o título da tela inicial](./.github/readme/settings.webp)
+![Tela inicial com o tema ASCII Asta claro](./.github/readme/asta-light.webp)
+
+![Ajustes de aparência com os cinco temas ASCII](./.github/readme/settings.webp)
 
 ## Instalar
 
