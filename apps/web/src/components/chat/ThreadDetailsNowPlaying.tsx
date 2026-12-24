@@ -76,7 +76,10 @@ export function ThreadDetailsNowPlaying() {
               {track.artist}
             </p>
           </div>
-          <div className="flex shrink-0 items-center" dir="ltr">
+          <div
+            className="flex shrink-0 items-center *:text-foreground [&_svg]:fill-current"
+            dir="ltr"
+          >
             <Button
               size="icon-xs"
               variant="ghost"

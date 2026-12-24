@@ -15,13 +15,19 @@ const INK = {
   textMuted: "#a3a7b0",
   placeholder: "#8b8f98",
   accentForeground: "#0a0b0d",
+  messageAction: "#d5d9e2",
+  messageActionForeground: "#0a0b0d",
+  messageActionHover: "#eceef2",
 } as const;
 
-// The picture fills an empty chat and dims once there are messages to read over it.
+// The picture fills an empty chat and dims once there are messages to read over it. The composer is
+// solid, so the picture never runs behind the text being typed.
 const backdropCss = (root: string, base: string, card: string, line: string, dim: string) => `
-${root} [data-workspace-area="conversation"], ${root} [data-chat-column] { background: ${base} var(--theme-background-image) center / cover no-repeat !important; }
+${root} [data-workspace-area="conversation"], ${root} [data-chat-column], ${root} [data-empty-home] { background: ${base} var(--theme-background-image) center / cover no-repeat !important; }
 ${root} [data-chat-column] [data-workspace-area="conversation"], ${root} [data-chat-column] [data-chat-header] { background: transparent !important; }
 ${root} [data-chat-column]:has([data-timeline-row-kind]) { background: linear-gradient(${dim}, ${dim}), ${base} var(--theme-background-image) center / cover no-repeat !important; }
+${root} [data-chat-composer-stack] { --glass-opacity: 100%; }
+${root} [data-slot="composer-context-strip"] { border-radius: 0 0 1rem 1rem; }
 ${root} [data-thread-details-card] { background: ${card} !important; border-color: ${line} !important; backdrop-filter: blur(18px); }
 `;
 const DARK_BACKDROP_CSS = backdropCss(
@@ -74,7 +80,7 @@ export const ASCII_ASTA = {
       toolbarControlForeground: "#17191e",
       secondaryForeground: "#17191e",
       messageForeground: "#17191e",
-      messageActionForeground: "#17191e",
+      messageActionForeground: "#ffffff",
       codeForeground: "#17191e",
       sidebarForeground: "#17191e",
       terminalForeground: "#17191e",
@@ -94,12 +100,12 @@ export const ASCII_ASTA = {
       input: "#d3d6dc",
       terminalSelection: "#d3d6dc",
       toolbarControlHover: "#e2e4e9",
-      messageActionHover: "#e2e4e9",
+      messageActionHover: "#3c414d",
       sidebarRowHover: "#e2e4e9",
       secondary: "#e2e4e9",
       accentSurface: "#e2e4e9",
       muted: "#eceef1",
-      messageAction: "#eceef1",
+      messageAction: "#2b2f38",
       codeBackground: "#eceef1",
       sidebarRowActive: "#d9dce2",
       sidebarRowSelected: "#d9dce2",

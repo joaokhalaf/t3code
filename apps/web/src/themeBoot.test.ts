@@ -37,6 +37,8 @@ type BootResult = {
 function runBootScript(options: {
   storage?: Record<string, string>;
   storageThrows?: boolean;
+  /** Receives what the script saves. Without it, saving fails as in a full storage. */
+  saved?: Record<string, string>;
   prefersDark: boolean;
 }): BootResult {
   const classes = new Set<string>();
@@ -75,6 +77,10 @@ function runBootScript(options: {
       getItem: (key: string): string | null => {
         if (options.storageThrows) throw new Error("storage blocked");
         return options.storage?.[key] ?? null;
+      },
+      setItem: (key: string, value: string) => {
+        if (options.saved === undefined) throw new Error("storage full");
+        options.saved[key] = value;
       },
     },
     matchMedia: () => ({ matches: options.prefersDark }),
@@ -144,6 +150,28 @@ const CHARCOAL_DARK_ONLY = {
 };
 
 describe("index.html boot script", () => {
+  it.each([true, false])(
+    "starts a first run in ASCII Crown when prefersDark is %s",
+    (prefersDark) => {
+      const saved: Record<string, string> = {};
+      const boot = runBootScript({ saved, prefersDark });
+      expect(saved).toEqual({ [THEME_STORAGE_KEY]: "ascii-crown" });
+      expect(boot.themeId).toBe("ascii-crown");
+      expect(boot.isDark).toBe(true);
+    },
+  );
+
+  it("leaves a chosen theme alone", () => {
+    const saved: Record<string, string> = {};
+    const boot = runBootScript({
+      storage: { [THEME_STORAGE_KEY]: "ocean" },
+      saved,
+      prefersDark: true,
+    });
+    expect(saved).toEqual({});
+    expect(boot.themeId).toBe("ocean");
+  });
+
   const parityCases: ReadonlyArray<{
     name: string;
     storage: Record<string, string>;
