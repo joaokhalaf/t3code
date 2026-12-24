@@ -75,7 +75,7 @@ jobs:
       - name: Release at most once a day
         run: |
           latest=$(gh release list --exclude-drafts --limit 1 --json tagName,publishedAt \
-            --jq '.[0] | select(now - (.publishedAt | fromdate) > 82800) | .tagName | ltrimstr("v")')
+            --jq '.[0] // empty | select(now - (.publishedAt | fromdate) > 82800) | .tagName | ltrimstr("v")')
           if [ -n "$latest" ]; then
             gh workflow run release.yml --ref main -f version="${latest%.*}.$((${latest##*.} + 1))"
           fi
