@@ -1,5 +1,9 @@
 # Trademark and Branding Policy
 
+**K Code is an unofficial fork based on the T3 Code source code.** It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The K Code name and the icons in [`assets/`](./assets/) belong to this fork, not to T3 Tools, Inc.
+
+The rest of this file is the policy of T3 Tools, Inc. for its own marks.
+
 The [MIT License](./LICENSE) in this repository applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, service marks, trade names, trade dress, or branding.
 
 ## Protected marks and brand assets
@@ -7,7 +11,7 @@ The [MIT License](./LICENSE) in this repository applies **only to the source cod
 T3 Tools, Inc. owns the following marks and brand assets, whether registered or unregistered:
 
 - The names **T3 Code**, **T3 Connect**, and **T3 Tools**
-- The **T3** wordmark, logos, application icons (including the brand assets in [`assets/`](./assets/) and `T3Wordmark`), and visual trade dress
+- The **T3** wordmark, logos, application icons (including the brand assets in the [original repository](https://github.com/pingdotgg/t3code)), and visual trade dress
 - Official domains (`t3.codes`, `app.t3.codes`) and official package or app store listings
 
 ## Forks and derivative projects

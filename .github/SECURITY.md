@@ -1,8 +1,7 @@
 # Security policy
 
-Report security vulnerabilities affecting T3 Code or T3 Tools-operated infrastructure to
-[security@t3.codes](mailto:security@t3.codes). Please do not disclose them publicly until we have had
-a reasonable opportunity to investigate and remediate them.
+K Code is an unofficial fork based on the T3 Code source code.
 
-See the [full security policy](https://t3.codes/security-policy) for reporting details, scope,
-and safe harbor terms for good-faith research.
+For a vulnerability in K Code, open an issue that asks for a private contact and leaves out the
+details. If the original project has the vulnerability too, report it to T3 Tools, Inc. as its
+[security policy](https://t3.codes/security-policy) describes.
