@@ -66,17 +66,26 @@ const catalogsBefore = new Map(
   }),
 );
 
-const files = NodeChildProcess.spawnSync(
-  "git",
-  ["grep", "-lIzE", "--untracked", UPSTREAM_NAME.replace(" ", "( |%20|[+])"), "--", ...PATHS],
-  { cwd: root, encoding: "utf8" },
-)
-  .stdout.split("\0")
-  .filter(Boolean);
-for (const name of files) {
-  const file = NodePath.join(root, name);
-  NodeFS.writeFileSync(file, rename(NodeFS.readFileSync(file, "utf8")));
+const filesWith = (pattern: string, paths: ReadonlyArray<string>) =>
+  NodeChildProcess.spawnSync("git", ["grep", "-lIzE", "--untracked", pattern, "--", ...paths], {
+    cwd: root,
+    encoding: "utf8",
+  })
+    .stdout.split("\0")
+    .filter(Boolean);
+function rewrite(names: ReadonlyArray<string>, change: (text: string) => string) {
+  for (const name of names) {
+    const file = NodePath.join(root, name);
+    NodeFS.writeFileSync(file, change(NodeFS.readFileSync(file, "utf8")));
+  }
 }
+
+const named = filesWith(UPSTREAM_NAME.replace(" ", "( |%20|[+])"), PATHS);
+rewrite(named, rename);
+// Only the desktop app has a link scheme of its own; both mobile apps keep the original's.
+const linked = filesWith("t3code(-dev)?://", ["apps/desktop"]);
+rewrite(linked, (text) => text.replace(/t3code(?=(?:-dev)?:\/\/)/g, "kcode"));
+const files = [...new Set([...named, ...linked])];
 console.log(`Renamed ${files.length} files.`);
 
 const run = NodeUtil.promisify(NodeChildProcess.execFile);
