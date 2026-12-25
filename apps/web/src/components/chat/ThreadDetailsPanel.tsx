@@ -21,6 +21,7 @@ import { ThreadDetailsNowPlaying } from "./ThreadDetailsNowPlaying";
 import { ThreadAutomationsPanel } from "./ThreadAutomationsPanel";
 import { ThreadRelationshipsPanel } from "./ThreadRelationshipsControl";
 import { ThreadRepositorySections } from "./ThreadRepositorySections";
+import { ThreadDetailsVerification } from "./ThreadDetailsVerification";
 import { ThreadServersPanel } from "./ThreadServersPanel";
 import {
   ThreadDetailsContext,
@@ -95,6 +96,8 @@ interface ThreadDetailsPanelProps extends Pick<
   onCheckoutPullRequestRequest?: (reference: string) => void;
   onComposerFocusRequest: () => void;
   onOpenChanges?: () => void;
+  agentBusy: boolean;
+  onRequestVerification?: ((text: string) => Promise<void>) | undefined;
   onRunProjectScript: (script: ProjectScript) => void;
   onAddProjectScript: ComponentProps<typeof ProjectScriptsControl>["onAddScript"];
   onUpdateProjectScript: ComponentProps<typeof ProjectScriptsControl>["onUpdateScript"];
@@ -304,6 +307,15 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 activeThreadRef={activeThreadRef}
                 {...(props.draftId ? { draftId: props.draftId } : {})}
                 {...(props.onOpenChanges ? { onOpenChanges: props.onOpenChanges } : {})}
+              />
+            ) : null,
+          verification:
+            visible.verification && props.isServerThread && folderIsRepo ? (
+              <ThreadDetailsVerification
+                threadRef={activeThreadRef}
+                cwd={props.gitCwd}
+                busy={props.agentBusy}
+                onRequest={props.onRequestVerification}
               />
             ) : null,
           repositories: show.repositories ? (

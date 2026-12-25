@@ -397,6 +397,7 @@ function Panel({
           startFromOrigin={false}
           onStartFromOriginChange={noop}
           onComposerFocusRequest={noop}
+          agentBusy={false}
           onRunProjectScript={noop}
           onAddProjectScript={scriptResult}
           onUpdateProjectScript={scriptResult}
