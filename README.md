@@ -70,7 +70,7 @@ Abra o endereço de pareamento que aparece no terminal. O [guia de desenvolvimen
 
 ## Atualização automática
 
-O K Code acompanha o projeto original sozinho. De hora em hora, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito ou erro, ele abre uma issue neste repositório.
+O K Code acompanha o projeto original sozinho. A cada 3 horas, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito ou erro, ele abre uma issue neste repositório.
 
 Depois da primeira versão publicada, a rotina também gera um instalador novo, no máximo um por dia, e o app se atualiza por ele.
 
