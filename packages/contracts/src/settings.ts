@@ -461,7 +461,7 @@ const SavedTelemetryTier = Schema.Unknown.pipe(
   Schema.withDecodingDefault(Effect.succeed(DEFAULT_TELEMETRY_TIER)),
 );
 
-const DEFAULT_HERO_HEADLINE = "What should we make money on $";
+const DEFAULT_HERO_HEADLINE = "What are we shipping today?";
 export const MAX_HERO_HEADLINE_LENGTH = 80;
 
 export const ClientSettingsSchema = Schema.Struct({
