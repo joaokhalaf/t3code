@@ -28,6 +28,8 @@ O K Code roda os agentes que você já usa no computador, como Claude Code, Code
 
 - **Temas ASCII.** São cinco: Crown, Asta, Ribbons, Galaxy e Whiskey. Crown é o tema da primeira abertura, e Asta tem também uma versão clara. Todos ficam em Settings → Appearance, junto dos temas originais.
 - **Título da tela inicial.** A pergunta do início é sua: troque o texto em Settings → Appearance → New thread headline. O seletor de projeto fica logo abaixo.
+- **Verificar alterações.** Um botão no painel de detalhes pede ao agente da conversa que rode os testes e relate o resultado, sem corrigir nada. Um comando só aparece como aprovado quando termina com código de saída zero.
+- **Precisam de você.** Um ícone no rodapé da lateral conta as conversas paradas à espera de uma aprovação ou resposta. O clique abre a lista.
 - **Player de música.** O painel de detalhes mostra o que está tocando no Windows, com capa, tempo, voltar, pausar e avançar. Ele lê a sessão de mídia do sistema, então funciona com qualquer player que apareça nos controles de mídia do Windows.
 - **Limites de uso à vista.** O painel de detalhes já abre com os limites da sua assinatura.
 - **Sem telemetria por padrão.** A telemetria e o envio de feedback dos agentes para a T3 Tools começam desligados.
