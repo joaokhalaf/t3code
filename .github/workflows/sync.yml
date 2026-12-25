@@ -93,12 +93,14 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TITLE: A atualização com o projeto original falhou
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      FAILED: ${{ contains(needs.*.result, 'failure') }}
+      # The first failure is retried by sync-retry.yml.
+      PASSED: ${{ !contains(needs.*.result, 'failure') }}
+      FAILED: ${{ contains(needs.*.result, 'failure') && github.run_attempt > 1 }}
     steps:
       - run: |
           issue=$(gh issue list --state open --json number,title --jq '.[] | select(.title == env.TITLE) | .number' | head -1)
           if [ "$FAILED" = true ]; then
             [ -n "$issue" ] || gh issue create --title "$TITLE" --body "A main continua na última versão que passou. Detalhes: $RUN_URL"
-          elif [ -n "$issue" ]; then
+          elif [ "$PASSED" = true ] && [ -n "$issue" ]; then
             gh issue close "$issue" --comment "Resolvido em $RUN_URL"
           fi
