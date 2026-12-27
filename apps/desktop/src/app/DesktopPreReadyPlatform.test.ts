@@ -195,7 +195,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/Jaca/t3code";
+    process.execPath = "/opt/Jaca (Beta)/t3code";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(

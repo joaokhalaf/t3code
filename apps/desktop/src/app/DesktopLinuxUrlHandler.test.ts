@@ -304,14 +304,14 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Jaca/t3code";
+      process.execPath = "/opt/Jaca (Beta)/t3code";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
       const entry = recorded.files.find(({ path }) => path.endsWith(".desktop"))?.content ?? "";
       const command = /^Exec=(\S+)/mu.exec(entry)?.[1];
       assert.match(command ?? "", /^\/[^"]*\/[^/"]+$/u);
-      assert.notEqual(command, "/opt/K");
+      assert.notEqual(command, "/opt/Jaca");
       assert.equal(recorded.links[0]?.target, process.execPath);
       assert.deepEqual(recorded.renames, [{ from: recorded.links[0]?.path, to: command }]);
     }).pipe(

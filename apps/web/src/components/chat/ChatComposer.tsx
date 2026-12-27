@@ -2595,9 +2595,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const startSetupRecording = useStableCallback(() => void speechInput.setup.startRecording());
   // Another draft's recording dims this mic in place, so the footer keeps its width.
   const showMic = speechInput.available || speechDownload || speechInput.busyElsewhere;
-  const sendVoiceCallTurn = useStableCallback(
-    () => void submitComposerRef.current(undefined, "foreground"),
-  );
   const cancelSpeechInput = useStableCallback(() => speechInput.cancel());
   const voiceCallButton = (
     <VoiceCallButton
@@ -3210,6 +3207,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     return true;
   };
   const submitComposerStable = useStableCallback(submitComposer);
+  const sendVoiceCallTurn = useStableCallback(
+    () => void submitComposerStable(undefined, undefined, "foreground"),
+  );
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- publishes the committed submission handler to the asynchronous dictation completion
   useLayoutEffect(() => {
     submitComposerRef.current = (mode, intent, options) =>
