@@ -44,6 +44,14 @@ The **Model** line downloads the selected model. To pick another, open **Advance
 - Configure tap vs. hold behavior in **Settings → Voice → Advanced → Dictation shortcut** (**Auto**, **Hold**, or **Toggle**), or remap the chord in [Keybindings](./keybindings.md).
 - Pressing **Send** (or Save/Comment/Submit) while recording finishes transcription and submits automatically.
 
+## Voice call
+
+On web and desktop, press the phone button beside the microphone to talk with the agent hands-free. T3 Code sends what you said when you pause, reads the reply aloud, then listens again. It uses your dictation and read-aloud settings, or your system's voices when read aloud is off.
+
+- **Skip this reply** stops the reading and goes back to listening. **Mute** turns the microphone off without ending the call.
+- `Esc` or **End voice call** ends it. So does leaving the thread.
+- To hear a language well, your system needs a voice for it, or a model that speaks it in **Settings → Voice**.
+
 ## Improve recognition and cleanup
 
 - **Language & translation**: Pick a language or **Auto** (plus **Translate to English** where supported).

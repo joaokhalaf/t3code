@@ -143,3 +143,11 @@ A server with a command or URL is added to the project, replacing an environment
 name. One with only `"enabled"` switches an environment server off or on for the project. Under
 `disabledSkills`, `true` hides a skill in the project and `false` brings back one the environment
 hides.
+
+## Claude plugins
+
+**Settings → Tools → Claude plugins** (web and desktop) searches the catalogs of the plugin marketplaces that Claude Code knows on that environment. You can install a plugin, turn it on or off, or uninstall it. T3 Code runs `claude plugin` for you, so the change also applies to Claude Code in the terminal. Threads that you start afterward use it.
+
+- With several Claude accounts, the first one turned on in **Settings → Providers** is changed.
+- Plugins run code with your access. Install only ones you trust.
+- To add another marketplace, run `claude plugin marketplace add <source>` in a terminal.
