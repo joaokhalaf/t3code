@@ -4,7 +4,9 @@
 
 <h1 align="center">Jaca</h1>
 
-<p align="center"><strong>O Jaca é o T3 Code com algumas funções novas.</strong></p>
+<p align="center"><strong>Just Another Code App</strong></p>
+
+<p align="center">O Jaca é o T3 Code com algumas funções novas.</p>
 
 <p align="center">
   An unofficial fork based on the <a href="https://github.com/pingdotgg/t3code">T3 Code</a> source code.<br />
