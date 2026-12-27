@@ -180,6 +180,7 @@ import {
 } from "./composerContextUndo";
 import { ComposerBanner } from "./ComposerBanner";
 import { ReadAloudBar } from "./ReadAloudBar";
+import { useVoiceCall, VoiceCallBar, VoiceCallButton } from "./VoiceCallBar";
 import { composerMainSurfaceClassName } from "./ComposerSurface";
 import { CollapsedComposerPromptPreview } from "./CollapsedComposerPromptPreview";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "./ComposerBannerStack";
@@ -2555,8 +2556,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     modelPickerOpen: isComposerModelPickerOpen,
     ...(backgroundThread ? { targetRef: composerFormRef } : {}),
   });
+  const voiceCallKey = scopedThreadKey(routeThreadRef);
+  const inVoiceCall = useVoiceCall(voiceCallKey) !== null;
   const dictationLevelFloats =
-    speechInput.state.phase === "recording" || speechInput.state.phase === "transcribing";
+    !inVoiceCall &&
+    (speechInput.state.phase === "recording" || speechInput.state.phase === "transcribing");
   // The stack holds this form and the cards a parent renders above it, so the meter clears them all.
   const [dictationPillHost, setDictationPillHost] = useState<HTMLElement | null>(null);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- finds the composer stack a parent renders, in the DOM
@@ -2591,38 +2595,50 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const startSetupRecording = useStableCallback(() => void speechInput.setup.startRecording());
   // Another draft's recording dims this mic in place, so the footer keeps its width.
   const showMic = speechInput.available || speechDownload || speechInput.busyElsewhere;
-  const speechControls =
-    showMic || speechInput.state.phase === "error" ? (
-      <>
-        <ComposerSpeechNotice
-          state={speechInput.state}
+  const sendVoiceCallTurn = useStableCallback(
+    () => void submitComposerRef.current(undefined, "foreground"),
+  );
+  const cancelSpeechInput = useStableCallback(() => speechInput.cancel());
+  const voiceCallButton = (
+    <VoiceCallButton
+      threadKey={voiceCallKey}
+      disabled={dictationDisabled || !speechInput.available || speechInput.rawAudio}
+    />
+  );
+  const speechControls = inVoiceCall ? (
+    voiceCallButton
+  ) : showMic || speechInput.state.phase === "error" ? (
+    <>
+      <ComposerSpeechNotice
+        state={speechInput.state}
+        download={speechDownload}
+        disabled={
+          dictationDisabled ||
+          (!speechInput.available && speechInput.state.errorAction !== "settings")
+        }
+        onStart={() => void speechInput.start()}
+        onCancel={() => speechInput.cancel()}
+        onCancelDownload={() => void speechInput.setup.cancelDownload()}
+        onSkipPostProcessing={() => speechInput.skipPostProcessing()}
+      />
+      {showMic ? (
+        <ComposerSpeechControls
+          floatingStatus
           download={speechDownload}
-          disabled={
-            dictationDisabled ||
-            (!speechInput.available && speechInput.state.errorAction !== "settings")
-          }
+          state={speechInput.state}
+          shortcutLabel={dictationShortcutLabel}
+          rawAudio={speechInput.rawAudio}
+          disabled={dictationDisabled || speechInput.busyElsewhere}
           onStart={() => void speechInput.start()}
+          onPrewarm={speechInput.prewarm}
+          onStop={() => void speechInput.stop()}
           onCancel={() => speechInput.cancel()}
-          onCancelDownload={() => void speechInput.setup.cancelDownload()}
           onSkipPostProcessing={() => speechInput.skipPostProcessing()}
         />
-        {showMic ? (
-          <ComposerSpeechControls
-            floatingStatus
-            download={speechDownload}
-            state={speechInput.state}
-            shortcutLabel={dictationShortcutLabel}
-            rawAudio={speechInput.rawAudio}
-            disabled={dictationDisabled || speechInput.busyElsewhere}
-            onStart={() => void speechInput.start()}
-            onPrewarm={speechInput.prewarm}
-            onStop={() => void speechInput.stop()}
-            onCancel={() => speechInput.cancel()}
-            onSkipPostProcessing={() => speechInput.skipPostProcessing()}
-          />
-        ) : null}
-      </>
-    ) : null;
+      ) : null}
+      {showMic ? voiceCallButton : null}
+    </>
+  ) : null;
 
   const resolveActiveComposerTrigger = (): {
     snapshot: { value: string; cursor: number; expandedCursor: number };
@@ -5143,7 +5159,18 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       <ComposerBanner.Dock>
         <ComposerBanner.Column>
           <ComposerBannerStack items={shelfItems} />
-          <ReadAloudBar />
+          {inVoiceCall ? (
+            <VoiceCallBar
+              threadKey={voiceCallKey}
+              threadRef={routeKind === "server" ? routeThreadRef : null}
+              environmentId={environmentId}
+              onListen={speechInput.start}
+              onStopListening={cancelSpeechInput}
+              onSend={sendVoiceCallTurn}
+            />
+          ) : (
+            <ReadAloudBar />
+          )}
           {showComposerTopDrawer ? (
             <ComposerBanner.Attachment>
               <ComposerBanner.Root data-chat-composer-top-drawer="true" variant="info">
