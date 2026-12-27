@@ -53,7 +53,7 @@ describe("DesktopUpdates", () => {
 
       const listed = yield* linuxState({
         packageType: "deb\n",
-        dpkgFileList: "/usr/share/doc/t3code\n/opt/K Code/t3code\n",
+        dpkgFileList: "/usr/share/doc/t3code\n/opt/Jaca/t3code\n",
       });
       assert.equal(listed.state.status, "idle");
       assert.isTrue(listed.canInstallUpdates);
@@ -64,7 +64,7 @@ describe("DesktopUpdates", () => {
 
       const repackaged = yield* linuxState({
         packageType: "deb\n",
-        dpkgFileList: "/opt/K Code (Nightly)/t3code\n",
+        dpkgFileList: "/opt/Jaca (Nightly)/t3code\n",
       });
       assert.equal(repackaged.state.status, "disabled");
       assert.isFalse(repackaged.canInstallUpdates);
@@ -852,7 +852,7 @@ describe("DesktopUpdates", () => {
     const harness = makeHarness();
     const statePath = `/tmp/t3-desktop-updates-home-${process.pid}/Library/Caches/com.t3tools.t3code.ShipIt/ShipItState.plist`;
     const staged = {
-      targetBundleURL: "file:///Applications/K%20Code%20(Nightly).app/",
+      targetBundleURL: "file:///Applications/Jaca%20(Nightly).app/",
       launchAfterInstallation: false,
     };
     harness.files.set(statePath, JSON.stringify({ ...staged, useUpdateBundleName: true }));
@@ -1119,7 +1119,7 @@ describe("describeUpdateErrorCause", () => {
 });
 
 describe("DesktopUpdates under a managed policy", () => {
-  const message = "Example Corp manages K Code updates.";
+  const message = "Example Corp manages Jaca updates.";
   const managed = (
     policy: Partial<DesktopUpdatePolicy.UpdatePolicy>,
   ): DesktopUpdatePolicy.UpdatePolicy => ({

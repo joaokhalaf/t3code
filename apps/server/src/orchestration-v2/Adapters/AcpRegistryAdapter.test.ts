@@ -1477,8 +1477,8 @@ describe("AcpRegistryAdapter", () => {
           }),
         },
       });
-      const planMode = "K Code interaction mode: Plan";
-      const defaultMode = "K Code interaction mode: Default";
+      const planMode = "Jaca interaction mode: Plan";
+      const defaultMode = "Jaca interaction mode: Default";
       yield* reg.thread.turn("one");
       yield* reg.thread.turn("two", { runtimePolicy: { interactionMode: "plan" } });
       assert.include(prompts[0], defaultMode);

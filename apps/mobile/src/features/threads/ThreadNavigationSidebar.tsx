@@ -804,7 +804,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
   };
   const header = (
     <WorkspaceListHeader
-      accessibilityLabel={gt`${{ appName: "K Code" }}, Threads`}
+      accessibilityLabel={gt`${{ appName: "Jaca" }}, Threads`}
       onOpenEnvironments={props.onOpenEnvironmentSettings}
       onOpenSettings={props.onOpenSettings}
       search={{

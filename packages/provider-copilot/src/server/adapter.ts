@@ -130,7 +130,7 @@ const CONSENT_OPTIONS = [
 
 // Copilot ends this with "update the plan based on this feedback and try again".
 const PLAN_REVIEW_FEEDBACK =
-  "The plan was submitted and the user will review it in K Code. It needs no changes now, so do not update or submit it again. Do not start on it. End your turn without calling more tools.";
+  "The plan was submitted and the user will review it in Jaca. It needs no changes now, so do not update or submit it again. Do not start on it. End your turn without calling more tools.";
 
 type RequestItem =
   | Pick<
@@ -2111,7 +2111,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
             onElicitationRequest: async (
               request: CopilotElicitation,
             ): Promise<CopilotElicitationResult> => {
-              // K Code's own tools ask for approval this way, and only the user can give it.
+              // Jaca's own tools ask for approval this way, and only the user can give it.
               const own = await runPromise(
                 mcpSessions.findApprovalRequest(state.appThreadId, request.message),
               );

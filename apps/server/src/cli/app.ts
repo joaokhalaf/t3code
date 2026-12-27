@@ -72,7 +72,7 @@ export class DesktopAppUnreachableError extends Schema.TaggedError<DesktopAppUnr
   },
 ) {
   override get message(): string {
-    return "Could not reach the K Code desktop app. Start or update the desktop app on this machine, then run `t3 app` again. A running K Code server is not enough.";
+    return "Could not reach the Jaca desktop app. Start or update the desktop app on this machine, then run `t3 app` again. A running Jaca server is not enough.";
   }
 }
 
@@ -86,7 +86,7 @@ export class DesktopAppRequestFailedError extends Schema.TaggedError<DesktopAppR
   },
 ) {
   override get message(): string {
-    return `K Code could not open ${this.workspaceRoot} (${this.code}).`;
+    return `Jaca could not open ${this.workspaceRoot} (${this.code}).`;
   }
 }
 
@@ -299,7 +299,7 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
     });
   }
 
-  yield* Console.log(`Opened ${workspaceRoot} in K Code.`);
+  yield* Console.log(`Opened ${workspaceRoot} in Jaca.`);
 });
 
 export const appCommand = Command.make("app", {
@@ -309,6 +309,6 @@ export const appCommand = Command.make("app", {
     Argument.optional,
   ),
 }).pipe(
-  Command.withDescription("Open a project in the running K Code desktop app."),
+  Command.withDescription("Open a project in the running Jaca desktop app."),
   Command.withHandler(runAppCommand),
 );

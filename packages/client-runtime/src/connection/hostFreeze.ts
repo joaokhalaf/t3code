@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               },
             )}).`,
           )
-        : resolve(msg`K Code on ${{ host: hostLabel }} was too busy to answer.`),
+        : resolve(msg`Jaca on ${{ host: hostLabel }} was too busy to answer.`),
   };
 }

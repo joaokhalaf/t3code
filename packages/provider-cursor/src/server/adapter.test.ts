@@ -744,9 +744,9 @@ describe("CursorAdapter", () => {
         notices = harness.turnItems(turn).filter((item) => item.type === "system_notice").length;
         const sent = sentMessages.at(-1)!;
         return [
-          sent.includes("## K Code orchestration"),
-          sent.includes("## K Code devices"),
-          sent.includes("## K Code browser"),
+          sent.includes("## Jaca orchestration"),
+          sent.includes("## Jaca devices"),
+          sent.includes("## Jaca browser"),
           sent.includes("<runtime_info>"),
         ] as const;
       });

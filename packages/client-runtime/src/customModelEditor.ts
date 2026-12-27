@@ -318,7 +318,7 @@ export const customModelPlaceholder = (driver: ProviderDriverKind | null): strin
 /** Antigravity's models come from its own account only. */
 export const supportsCustomModels = (driver: string | null): boolean => driver !== "antigravity";
 
-/** The options K Code knows how to pass to a driver, labelled in the UI language. */
+/** The options Jaca knows how to pass to a driver, labelled in the UI language. */
 export const optionPresets = (
   driver: ProviderDriverKind | null,
   resolve: M,

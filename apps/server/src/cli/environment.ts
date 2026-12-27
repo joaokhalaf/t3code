@@ -247,7 +247,7 @@ const environmentLinkCommand = Command.make("link", {
   ),
 }).pipe(
   Command.withDescription(
-    "Link another K Code environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
+    "Link another Jaca environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -402,7 +402,7 @@ const environmentNameCommand = Command.make("name", {
 
 export const environmentCommand = Command.make("environment").pipe(
   Command.withDescription(
-    "Name this environment, or link other K Code environments so agents here can work there.",
+    "Name this environment, or link other Jaca environments so agents here can work there.",
   ),
   Command.withSubcommands([
     environmentNameCommand,

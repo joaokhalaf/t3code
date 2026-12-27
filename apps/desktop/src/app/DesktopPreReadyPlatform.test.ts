@@ -134,7 +134,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.t3tools.T3Code/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "T3CODE_HOME='/home/alice/.t3-desktop'");
-        assert.include(identity.desktopEntry ?? "", "Name=K Code");
+        assert.include(identity.desktopEntry ?? "", "Name=Jaca");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/kcode;");
         assert.include(
           identity.desktopEntry ?? "",
@@ -195,7 +195,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/K Code/t3code";
+    process.execPath = "/opt/Jaca/t3code";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(

@@ -73,7 +73,7 @@ const RELEASE_ASSETS = {
 
 const VARIANT_CONFIG = {
   development: {
-    appName: "K Code Dev",
+    appName: "Jaca Dev",
     scheme: "t3code-dev",
     iosBundleIdentifier: "com.t3tools.t3code.dev",
     androidPackage: "com.t3tools.t3code.dev",
@@ -81,7 +81,7 @@ const VARIANT_CONFIG = {
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
-    appName: "K Code Preview",
+    appName: "Jaca Preview",
     scheme: "t3code-preview",
     iosBundleIdentifier: "com.t3tools.t3code.preview",
     androidPackage: "com.t3tools.t3code.preview",
@@ -89,7 +89,7 @@ const VARIANT_CONFIG = {
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "K Code",
+    appName: "Jaca",
     scheme: "t3code",
     iosBundleIdentifier: "com.t3tools.t3code",
     androidPackage: "com.t3tools.t3code",
@@ -142,7 +142,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
       {
         name: "SubscriptionUsage",
         displayName: "Subscription usage",
-        description: "Subscription quotas from your connected K Code environments.",
+        description: "Subscription quotas from your connected Jaca environments.",
         ios: {
           configuration: {
             title: "Subscription usage",
@@ -194,7 +194,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
       {
         name: "AgentActivity",
         displayName: "Agent Activity",
-        description: "Shows the current state of active K Code agents.",
+        description: "Shows the current state of active Jaca agents.",
         android: null,
         ios: {
           supportedFamilies: ["systemSmall", "systemMedium", "accessoryRectangular"],
@@ -234,7 +234,7 @@ const sharingPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
 // Match iOS PostScript names on Android so RN and the native composer share fonts before runtime loading.
 
 const microphonePermission =
-  "Allow K Code to use your microphone for voice input and video recording.";
+  "Allow Jaca to use your microphone for voice input and video recording.";
 
 const config: ExpoConfig = {
   name: variant.appName,
@@ -280,11 +280,11 @@ const config: ExpoConfig = {
         NSAllowsArbitraryLoads: true,
       },
       NSLocalNetworkUsageDescription:
-        "Allow K Code to connect to K Code servers on your local network or tailnet.",
+        "Allow Jaca to connect to Jaca servers on your local network or tailnet.",
       // Built with the iOS 27 SDK, only view controllers can hide or style the status bar.
       UIViewControllerBasedStatusBarAppearance: true,
       NSPhotoLibraryAddUsageDescription:
-        "Allow K Code to save images and videos to your photo library.",
+        "Allow Jaca to save images and videos to your photo library.",
       // System picture in picture needs background audio to start and survive outside the app.
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
@@ -419,7 +419,7 @@ const config: ExpoConfig = {
       "expo-camera",
       {
         cameraPermission:
-          "Allow K Code to use your camera to scan pairing QR codes and capture photos and videos to attach.",
+          "Allow Jaca to use your camera to scan pairing QR codes and capture photos and videos to attach.",
         microphonePermission,
         barcodeScannerEnabled: true,
         recordAudioAndroid: true,

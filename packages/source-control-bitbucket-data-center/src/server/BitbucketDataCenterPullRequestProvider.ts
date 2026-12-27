@@ -249,7 +249,7 @@ export const make = Effect.gen(function* () {
     });
     const pullRequest = yield* decodePullRequest(body).pipe(
       Effect.mapError(() =>
-        failure("getPullRequest", "failed", "Bitbucket sent a pull request K Code could not read."),
+        failure("getPullRequest", "failed", "Bitbucket sent a pull request Jaca could not read."),
       ),
     );
     return { pullRequest, viewer };

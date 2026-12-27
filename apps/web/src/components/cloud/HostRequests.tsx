@@ -69,7 +69,7 @@ function HostRequestDetails({ request }: { readonly request: RelayHostRequest })
     <>
       <p>
         <T>
-          Reported: <Var>{platform}</Var> <Var>{arch}</Var>, K Code{" "}
+          Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Jaca{" "}
           <Var>{request.reported.version}</Var>
         </T>
       </p>

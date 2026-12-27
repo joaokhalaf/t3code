@@ -199,7 +199,7 @@ export function draftProblemCopy(problem: McpServerDraftProblem): string {
   switch (problem.field) {
     case "name":
       return problem.reason === "taken"
-        ? msg("K Code already has a server with this name.")
+        ? msg("Jaca already has a server with this name.")
         : msg("Use lowercase letters, digits, - and _, starting with a letter.");
     case "command":
       return msg("Enter the command that starts the server.");

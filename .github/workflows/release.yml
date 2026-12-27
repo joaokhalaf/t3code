@@ -90,7 +90,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: k-code-windows-x64
+          name: jaca-windows-x64
           path: release-publish/*
           compression-level: 0
 
@@ -98,5 +98,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" release-publish/* --target "$GITHUB_SHA" --title "K Code $VERSION" \
-            --notes "Windows x64 installer. It is not code signed, so SmartScreen asks before the first run. K Code is an unofficial fork of T3 Code, not affiliated with T3 Tools, Inc."
+          gh release create "v$VERSION" release-publish/* --target "$GITHUB_SHA" --title "Jaca $VERSION" \
+            --notes "Windows x64 installer. It is not code signed, so SmartScreen asks before the first run. Jaca is an unofficial fork of T3 Code, not affiliated with T3 Tools, Inc."

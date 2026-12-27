@@ -250,7 +250,7 @@ describe("makeUsageDayFormatter", () => {
   });
 });
 
-it("counts a forked session's shared usage once, as K Code's when it ran either fork", () => {
+it("counts a forked session's shared usage once, as Jaca's when it ran either fork", () => {
   const aggregator = new UsageAggregator({
     timeZone: "UTC",
     sinceDay: "2026-08-01",

@@ -102,7 +102,7 @@ export function decodeRecording(uri: string) {
   if (!native?.decodeRecording)
     throw new VoiceTranscriptionError({
       code: "unavailable",
-      ...translatableMessage(msg("Update K Code to transcribe on an environment.")),
+      ...translatableMessage(msg("Update Jaca to transcribe on an environment.")),
     });
   return native.decodeRecording(uri);
 }

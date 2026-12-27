@@ -94,7 +94,7 @@ export const makeWithRelease = Effect.fn("ProviderAuthService.makeWithRelease")(
         instanceId,
         operation,
         detail: instance
-          ? "This provider does not support sign-in in K Code."
+          ? "This provider does not support sign-in in Jaca."
           : "This provider instance is no longer available.",
       });
     }

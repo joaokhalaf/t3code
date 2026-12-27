@@ -127,7 +127,7 @@ export function ProviderVersionSection({
   );
 }
 
-/** The program K Code downloads for a provider: its state, replacing it and removing it. */
+/** The program Jaca downloads for a provider: its state, replacing it and removing it. */
 export function ProviderProgramSection({
   environment,
   provider,

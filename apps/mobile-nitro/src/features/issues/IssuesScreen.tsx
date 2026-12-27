@@ -254,7 +254,7 @@ function issueListModel(input: {
               ? {
                   icon: "git.issue",
                   title: m(msg("Issues unavailable")),
-                  detail: m(msg("Update the environment's K Code server to browse issues.")),
+                  detail: m(msg("Update the environment's Jaca server to browse issues.")),
                 }
               : {
                   icon: "git.issue",

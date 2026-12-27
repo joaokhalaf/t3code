@@ -268,16 +268,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/K Code/t3code"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/Jaca/t3code"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/K Code/t3code",
+          "/opt/Jaca/t3code",
           "--no-sandbox",
           "KCODE://pair?token=spent",
           "kcode://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/K Code/t3code", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/Jaca/t3code", args: ["--no-sandbox"] });
     }),
   );
 

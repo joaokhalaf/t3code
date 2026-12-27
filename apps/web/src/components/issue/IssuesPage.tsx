@@ -622,7 +622,7 @@ export function IssuesPage() {
     <PullRequestsUnavailableState
       icon={<IssueGlyph.issue />}
       title={gt`Issues unavailable`}
-      error={gt`Update this environment's K Code server to browse issues.`}
+      error={gt`Update this environment's Jaca server to browse issues.`}
     />
   ) : noneAnswered && list.awaitingFirstAnswer ? (
     <PullRequestListGhost ariaLabel={gt`Loading issues`} />

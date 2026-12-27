@@ -101,7 +101,7 @@ export function useStartSideChat() {
         threadTitle: title,
         projectTitle:
           appAtomRegistry.get(environmentServerConfigsAtom).get(source.environmentId)?.environment
-            .label ?? "K Code",
+            .label ?? "Jaca",
       });
 
     if (reused?.messageId !== undefined) {

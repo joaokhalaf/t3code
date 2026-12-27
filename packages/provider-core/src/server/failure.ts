@@ -85,7 +85,7 @@ const PERMISSION_DENIED_OUTPUT = /\bEPERM\b|Operation not permitted/u;
  */
 export function providerProcessExitGuidance(output: unknown, reason?: string): string {
   return typeof output === "string" && PERMISSION_DENIED_OUTPUT.test(output)
-    ? "It was denied access to a file or folder (EPERM). On macOS, allow K Code under System Settings > Privacy & Security > Files and Folders, or move the project out of Desktop, Documents, or Downloads, then retry the turn."
+    ? "It was denied access to a file or folder (EPERM). On macOS, allow Jaca under System Settings > Privacy & Security > Files and Folders, or move the project out of Desktop, Documents, or Downloads, then retry the turn."
     : (reason ?? "Check the server logs for the provider's output, then retry the turn.");
 }
 
@@ -270,7 +270,7 @@ function curatedCauseMessages(cause: unknown): {
             ) {
               return {
                 known:
-                  "This agent does not accept the MCP servers K Code sends, so K Code cannot open a session with it. The agent has to add support for them.",
+                  "This agent does not accept the MCP servers Jaca sends, so Jaca cannot open a session with it. The agent has to add support for them.",
                 category: categoryMessage(),
               };
             }

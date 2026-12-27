@@ -677,7 +677,7 @@ const connectLinkCommand = Command.make("link", {
             ? "publish agent activity (no managed tunnel)"
             : "make this machine reachable";
           const next = Option.isSome(running)
-            ? `A K Code server is already running. Restart it to ${purpose}: run \`${yield* resolveHostCliHint("service restart", flags.baseDir)}\` for the background service, or stop the server and start it again.`
+            ? `A Jaca server is already running. Restart it to ${purpose}: run \`${yield* resolveHostCliHint("service restart", flags.baseDir)}\` for the background service, or stop the server and start it again.`
             : flags.publishOnly
               ? `Start T3 to ${purpose}.`
               : `Start the server with \`${yield* resolveHostCliHint("serve", flags.baseDir)}\` to ${purpose}.`;
@@ -715,7 +715,7 @@ const mcpUrlCommand = Command.make("url", {
       if (Option.isNone(running)) {
         return yield* new CliError.UserError({
           cause: "server-not-running",
-          userMessage: `No running K Code server uses ${config.baseDir}. Start K Code, then retry.`,
+          userMessage: `No running Jaca server uses ${config.baseDir}. Start Jaca, then retry.`,
         });
       }
       const { origin, connectTunnel } = running.value;
@@ -731,7 +731,7 @@ const mcpUrlCommand = Command.make("url", {
           (cause) =>
             new CliError.UserError({
               cause,
-              userMessage: "Could not reach the running K Code server.",
+              userMessage: "Could not reach the running Jaca server.",
             }),
         ),
       );

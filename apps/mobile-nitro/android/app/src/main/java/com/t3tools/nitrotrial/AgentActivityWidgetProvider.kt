@@ -105,7 +105,7 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
         textObj?.optString("failed")?.takeIf { it.isNotBlank() } ?: "Failed"
       rows.isNotEmpty() ->
         textObj?.optString("done")?.takeIf { it.isNotBlank() } ?: "Done"
-      else -> "K Code"
+      else -> "Jaca"
     }
 
     val summaryColor = rows.firstOrNull()?.let { phaseColor(it.phase, isDark) } ?: primaryColor
@@ -135,7 +135,7 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
           ?: textObj?.optString("noActiveAgents")?.takeIf { it.isNotBlank() }
           ?: "No active agents"
       } else {
-        "Open K Code to load agent activity"
+        "Open Jaca to load agent activity"
       }
       views.setTextViewText(R.id.activity_widget_empty, emptyMsg)
       views.setTextColor(R.id.activity_widget_empty, secondaryColor)

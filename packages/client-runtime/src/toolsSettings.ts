@@ -215,12 +215,12 @@ export async function removeMcpServer(
 export function removeMcpServerCopy(source: McpServerSource): string {
   if (source === "agent") {
     return msg(
-      "Agents in K Code will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
+      "Agents in Jaca will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
     );
   }
   return source.transport.type === "http"
-    ? msg("K Code signs out unless another configuration uses this sign-in.")
-    : msg("Agents stop getting it from K Code.");
+    ? msg("Jaca signs out unless another configuration uses this sign-in.")
+    : msg("Agents stop getting it from Jaca.");
 }
 
 /**
@@ -551,18 +551,18 @@ export function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: msg({ context: "MCP server status" })`Turned off`,
-        detail: msg("Turned off in settings. K Code still holds its sign-in."),
+        detail: msg("Turned off in settings. Jaca still holds its sign-in."),
       };
     case "signed-in-local":
       return {
         label: msg({ context: "MCP server runs locally as a command" })`Local`,
-        detail: msg("Runs on this machine. K Code still holds its sign-in."),
+        detail: msg("Runs on this machine. Jaca still holds its sign-in."),
       };
     case "signed-in-insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
         detail: msg(
-          "Plain HTTP to another machine; K Code won't send it a sign-in. K Code still holds its sign-in.",
+          "Plain HTTP to another machine; Jaca won't send it a sign-in. Jaca still holds its sign-in.",
         ),
       };
     case "unreachable":
@@ -570,7 +570,7 @@ export function mcpServerNoteCopy(
         return {
           label: msg({ context: "MCP server status" })`Untrusted certificate`,
           detail: msg(
-            "K Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the K Code server.",
+            "Jaca couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Jaca server.",
           ),
         };
       }
@@ -600,7 +600,7 @@ export function mcpServerNoteCopy(
     case "insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: msg("Plain HTTP to another machine; K Code won't send it a sign-in."),
+        detail: msg("Plain HTTP to another machine; Jaca won't send it a sign-in."),
       };
     case "turned-off":
       return {

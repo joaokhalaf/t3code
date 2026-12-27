@@ -204,9 +204,9 @@ export const ENDING: SlideLook = {
 };
 
 /**
- * What the machines slide can say: how much of all spend was in K Code, or the least it was when
+ * What the machines slide can say: how much of all spend was in Jaca, or the least it was when
  * other tools could not be counted everywhere. Without them it is the person's place among others,
- * else which machine spent the most, as the spend slide has already told K Code's total.
+ * else which machine spent the most, as the spend slide has already told Jaca's total.
  */
 function machinesStory({
   machines,
@@ -1560,7 +1560,7 @@ export function SpendSlide({ report, vp }: SlideProps) {
           <Key>
             <Count to={Math.round(spend.totalUsd)} fmt={(n) => format.dollars(n, locale)} />
           </Key>{" "}
-          worth of agents in K Code.
+          worth of agents in Jaca.
         </T>
       }
       line={
@@ -1873,7 +1873,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <Key>
               <Var>{format.percent(share, locale)}</Var>
             </Key>{" "}
-            was in K Code.
+            was in Jaca.
           </T>
         ) : story === "atLeast" ? (
           <T>
@@ -1889,7 +1889,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <Key>
               <Var>{format.beatPercent(spend.topPercent!, locale)}</Var>
             </Key>{" "}
-            of people in K Code.
+            of people in Jaca.
           </T>
         ) : (
           <T>
@@ -1907,7 +1907,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <b>
               <Var>{format.dollars(list[0]!.usd, locale)}</Var>
             </b>{" "}
-            of your <Var>{format.dollars(machines.usd, locale)}</Var> in K Code.
+            of your <Var>{format.dollars(machines.usd, locale)}</Var> in Jaca.
           </T>
         ) : (
           <T>
@@ -1915,7 +1915,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <b>
               <Var>{format.dollars(spend.recentUsd, locale)}</Var>
             </b>{" "}
-            in K Code in the last 30 days.
+            in Jaca in the last 30 days.
           </T>
         )
       }
@@ -2003,10 +2003,10 @@ export function MachinesSlide({ report, vp }: SlideProps) {
                   <div style={{ color: "var(--hg-accent)" }}>
                     {machine.countsOtherTools ? (
                       <T>
-                        <Var>{format.percent(machine.t3Usd / machine.usd, locale)}</Var> in K Code
+                        <Var>{format.percent(machine.t3Usd / machine.usd, locale)}</Var> in Jaca
                       </T>
                     ) : (
-                      <T>K Code only</T>
+                      <T>Jaca only</T>
                     )}
                   </div>
                 )}
@@ -2023,7 +2023,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
           {spend.topPercent === undefined ? null : (
             <>
               {" "}
-              <T>The ranking only compares what people spent in K Code.</T>
+              <T>The ranking only compares what people spent in Jaca.</T>
             </>
           )}
         </Label>
@@ -2949,7 +2949,7 @@ export function RankingSlide({ report, vp }: SlideProps) {
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, gap: 16 }}>
         <Label vp={vp}>
-          <T>Everyone in K Code</T>
+          <T>Everyone in Jaca</T>
         </Label>
         <ComparedDays report={report} vp={vp} />
       </div>

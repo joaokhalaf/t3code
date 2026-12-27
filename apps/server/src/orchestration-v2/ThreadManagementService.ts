@@ -122,7 +122,7 @@ function withOwnLostWork(
       };
 }
 
-/** A wake for the provider's own background work, not one of K Code's notices. */
+/** A wake for the provider's own background work, not one of Jaca's notices. */
 function reportsBackgroundWork(
   message: Pick<OrchestrationV2ConversationMessage, "creationSource" | "notification">,
 ): boolean {

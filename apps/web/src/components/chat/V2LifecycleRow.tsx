@@ -82,7 +82,7 @@ import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { KWordmark } from "../KWordmark";
+import { JacaMark } from "../JacaMark";
 
 export type { HandoffTimelineRun } from "@t3tools/client-runtime/handoff";
 
@@ -191,7 +191,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<KWordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<JacaMark className="size-4 text-icon-muted" aria-hidden />}
         label={
           item.title ? (
             <T>

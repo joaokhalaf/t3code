@@ -117,7 +117,7 @@ function ReclaimRow({
       toastManager.add({
         type: "success",
         title: gt`Reclaiming ${{ amount }} on ${{ environment: label }}`,
-        description: gt`K Code there restarts and is back in about ${{ minutes }} min.`,
+        description: gt`Jaca there restarts and is back in about ${{ minutes }} min.`,
       });
       return;
     }
@@ -140,8 +140,8 @@ function ReclaimRow({
         status.reclaimFailure !== undefined
           ? gt`The last attempt failed: ${{ reason: status.reclaimFailure }}`
           : status.incrementalVacuumEnabled
-            ? gt`Shrinks on its own over time. Reclaiming it now restarts K Code there. It will be offline for about ${{ minutes }} min.`
-            : gt`Restarts K Code there. It will be offline for about ${{ minutes }} min.`
+            ? gt`Shrinks on its own over time. Reclaiming it now restarts Jaca there. It will be offline for about ${{ minutes }} min.`
+            : gt`Restarts Jaca there. It will be offline for about ${{ minutes }} min.`
       }
       control={
         <>
@@ -163,7 +163,7 @@ function ReclaimRow({
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   <T>
-                    K Code on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
+                    Jaca on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
                     will be offline for about <Var>{minutes}</Var> min. Running agents stop when it
                     restarts.
                   </T>

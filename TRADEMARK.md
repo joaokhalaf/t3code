@@ -1,6 +1,6 @@
 # Trademark and Branding Policy
 
-**K Code is an unofficial fork based on the T3 Code source code.** It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The K Code name and the icons in [`assets/`](./assets/) belong to this fork, not to T3 Tools, Inc.
+**Jaca is an unofficial fork based on the T3 Code source code.** It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The Jaca name and the icons in [`assets/`](./assets/) belong to this fork, not to T3 Tools, Inc.
 
 The rest of this file is the policy of T3 Tools, Inc. for its own marks.
 

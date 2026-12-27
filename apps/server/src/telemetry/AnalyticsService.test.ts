@@ -92,7 +92,7 @@ const sentBy = <E>(
               Layer.succeed(HostProcess.Architecture, "arm64"),
               Layer.succeed(HttpClient.HttpClient, client),
               ManagedPolicy.layerTest(policy),
-              // K Code ships with telemetry off, so these opt in unless a test says otherwise.
+              // Jaca ships with telemetry off, so these opt in unless a test says otherwise.
               ServerSettings.layerTest({ telemetryTier: "minimal", ...settings }),
             ),
           ),

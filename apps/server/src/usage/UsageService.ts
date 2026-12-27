@@ -362,8 +362,8 @@ export const make = Effect.gen(function* () {
   const hostEnvironment = yield* HostProcess.Environment;
   const hostPlatform = yield* HostProcess.Platform;
 
-  // Without them usage still adds up, only not how much of it K Code ran. An imported session ran
-  // elsewhere until K Code resumes it, and then a run attempt names it.
+  // Without them usage still adds up, only not how much of it Jaca ran. An imported session ran
+  // elsewhere until Jaca resumes it, and then a run attempt names it.
   const readT3Sessions = sql<{ readonly sessionId: string }>`
     SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId"
     FROM orchestration_v2_projection_provider_threads
@@ -385,7 +385,7 @@ export const make = Effect.gen(function* () {
     readOnly,
     Effect.map((rows): ReadonlySet<string> => new Set(rows.map(({ sessionId }) => sessionId))),
     Effect.catchCause((cause) =>
-      Effect.logWarning("Could not read which sessions K Code ran", cause).pipe(
+      Effect.logWarning("Could not read which sessions Jaca ran", cause).pipe(
         Effect.as<ReadonlySet<string>>(new Set()),
       ),
     ),

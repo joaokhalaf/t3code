@@ -176,8 +176,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . K Code passes your response to the local SSH process and keeps it in memory to reuse
-              for this host. K Code does not write it to disk.
+              . Jaca passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. Jaca does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

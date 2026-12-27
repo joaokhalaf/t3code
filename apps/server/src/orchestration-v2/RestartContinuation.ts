@@ -308,8 +308,8 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
             input.cause === "provider_exit"
               ? "The agent runtime exited and stopped background work"
               : note.settled
-                ? "K Code restarted and stopped background work"
-                : "K Code restarted and resumed this turn",
+                ? "Jaca restarted and stopped background work"
+                : "Jaca restarted and resumed this turn",
           detail: text,
         },
         attachments: [],

@@ -31,9 +31,9 @@ export interface ProviderMaintenanceCapabilities {
   readonly installPath?: string;
   /** Names the installation the launched command runs, alike across T3 servers and versions. */
   readonly commandPath?: string;
-  /** Displayed for manual updates; never executed by K Code. */
+  /** Displayed for manual updates; never executed by Jaca. */
   readonly manualCommand?: string;
-  /** Updates a runtime K Code installed itself, used when there is no `update` command. */
+  /** Updates a runtime Jaca installed itself, used when there is no `update` command. */
   readonly managedUpdate?: ProviderMaintenanceManagedAction;
 }
 

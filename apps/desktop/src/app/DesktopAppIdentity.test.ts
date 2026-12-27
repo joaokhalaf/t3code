@@ -21,9 +21,9 @@ const defaultEnvironmentInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "1.2.3",
-  appPath: "/Applications/K Code.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Jaca.app/Contents/Resources/app.asar",
   isPackaged: true,
-  resourcesPath: "/Applications/K Code.app/Contents/Resources",
+  resourcesPath: "/Applications/Jaca.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -130,7 +130,7 @@ const withIdentity = <A, E, R>(
               input.legacyPathProbeError
                 ? Effect.fail(input.legacyPathProbeError)
                 : Effect.succeed(
-                    input.legacyPathExists === true && /K Code \((Alpha|Dev)\)/.test(path),
+                    input.legacyPathExists === true && /Jaca \((Alpha|Dev)\)/.test(path),
                   ),
             readFileString: () =>
               Effect.succeed(input.packageJson ?? '{"t3codeCommitHash":"abcdef1234567890"}'),
@@ -173,11 +173,11 @@ describe("DesktopAppIdentity", () => {
 
           const runtimeName = calls.setName[0];
           assert.isDefined(runtimeName);
-          assert.equal(runtimeName, `K Code ${stage}`);
+          assert.equal(runtimeName, `Jaca ${stage}`);
           assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
           assert.equal(
             calls.setAboutPanelOptions[0]?.applicationName,
-            stage === "Beta" ? "K Code" : `K Code (${stage})`,
+            stage === "Beta" ? "Jaca" : `Jaca (${stage})`,
           );
         }),
         { calls, environment },

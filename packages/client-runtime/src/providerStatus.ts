@@ -166,7 +166,7 @@ export function getProviderInstanceSummary(
     : { headline: resolve(msg({ context: "setting state" })`Off`), detail: null };
 }
 
-/** The version a provider runs. One not installed may still name the version K Code would install. */
+/** The version a provider runs. One not installed may still name the version Jaca would install. */
 export const installedProviderVersion = (provider: ServerProvider | undefined) =>
   provider?.installed === true ? getProviderVersionLabel(provider.version) : null;
 

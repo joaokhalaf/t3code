@@ -58,7 +58,7 @@ export const WrappedHistory = Schema.Struct({
     }),
   ),
   /**
-   * API-price USD per thread and model, from K Code's own turns. Omitted when rates could not
+   * API-price USD per thread and model, from Jaca's own turns. Omitted when rates could not
    * load so clients re-read later; `items` is empty when rates loaded with no priced turns.
    * `m` is omitted for unlisted models so private names never leave the machine.
    */

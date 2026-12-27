@@ -385,7 +385,7 @@ function ProviderDetails(
         draft.driver === "claudeAgent" && !fixed
           ? m(msg("To use an account that is already signed in, enter its config folder below."))
           : undefined,
-        chatGpt ? m(msg("K Code downloads and manages Codex for you.")) : undefined,
+        chatGpt ? m(msg("Jaca downloads and manages Codex for you.")) : undefined,
         !view.downloads || fixed
           ? undefined
           : view.picked.length === 1
@@ -445,9 +445,7 @@ function ProviderDetails(
     hasSignedInAccount(view.picked, draft.driver) ? (
       <GroupedSection key="accounts">
         <TextBlock
-          lines={[
-            m(msg`We do not recommend managing multiple ${{ provider }} accounts in K Code.`),
-          ]}
+          lines={[m(msg`We do not recommend managing multiple ${{ provider }} accounts in Jaca.`)]}
         />
         <ActionRow
           icon="globe"

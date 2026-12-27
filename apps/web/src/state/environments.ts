@@ -79,7 +79,7 @@ export function useProviderUpdateCandidates() {
   return useAtomValue(providerUpdateCandidatesByEnvironmentAtom);
 }
 
-/** Providers K Code could update, by environment, whose latest version it could not look up. */
+/** Providers Jaca could update, by environment, whose latest version it could not look up. */
 export function useUncheckedProviders() {
   return useAtomValue(uncheckedProvidersByEnvironmentAtom);
 }

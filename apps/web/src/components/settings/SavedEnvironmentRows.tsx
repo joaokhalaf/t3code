@@ -911,7 +911,7 @@ function ConfiguredCloudLinkRow({
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`t3 connect link\` on the host, then restart K Code there.`}
+          description={gt`Run \`t3 connect link\` on the host, then restart Jaca there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

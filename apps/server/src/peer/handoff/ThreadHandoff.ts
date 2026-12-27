@@ -187,9 +187,9 @@ const fromRemote = (cause: OrchestratorMcpFailure) =>
   new ThreadHandoffError({
     reason: "failed",
     message: refusesArgument(cause, "scratch")
-      ? "Update K Code on the other machine before moving a No project thread."
+      ? "Update Jaca on the other machine before moving a No project thread."
       : refusesArgument(cause, "subagentBranches")
-        ? "Update K Code on the other machine before moving a thread with subagent branches."
+        ? "Update Jaca on the other machine before moving a thread with subagent branches."
         : // A lost transport's message ends in retry advice for an agent; a user reads this one.
           isPeerTransportFailure(cause)
           ? cause.diagnosis

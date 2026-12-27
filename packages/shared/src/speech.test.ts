@@ -92,7 +92,7 @@ describe("resolveSpeechVocabulary", () => {
       project: [{ term: "effect", aliases: ["a fact"] }],
       hints: ["  K   Code ", "word1", "", "x".repeat(51), "k code"],
     });
-    expect(resolved.speechHints).toEqual(["K Code"]);
+    expect(resolved.speechHints).toEqual(["Jaca"]);
     expect(resolved.speechCustomWords).toHaveLength(100);
     expect(resolved.speechCustomWords.slice(0, 2)).toEqual([
       { term: "effect", aliases: ["a fact"] },

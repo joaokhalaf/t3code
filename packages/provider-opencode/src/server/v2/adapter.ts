@@ -790,7 +790,7 @@ class OpenCode2ServerExitedError extends Schema.TaggedError<OpenCode2ServerExite
   {},
 ) {}
 const LOST_BACKGROUND =
-  "K Code lost its connection to OpenCode while this subagent ran, so its result is not shown.";
+  "Jaca lost its connection to OpenCode while this subagent ran, so its result is not shown.";
 const INVENTORY_TIMEOUT = "5 seconds";
 const MCP_TOOL_RELOAD_SETTLE = "250 millis";
 const ACTIVE_CHECK_TIMEOUT = "5 seconds";
@@ -2648,7 +2648,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           Effect.catch((cause) => {
             instructions.sessions.delete(sessionId);
             return Effect.logWarning(
-              "Could not give an OpenCode subagent K Code's instructions.",
+              "Could not give an OpenCode subagent Jaca's instructions.",
               cause,
             );
           }),
@@ -3200,7 +3200,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       yield* finishTurn(state, {
         status: "failed",
         failure: makeProviderFailure({
-          message: "OpenCode is waiting on a request K Code couldn't answer.",
+          message: "OpenCode is waiting on a request Jaca couldn't answer.",
           class: "provider_error",
         }),
       });
@@ -3580,7 +3580,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         );
       }
       // Cancel reports user Stop; record failure here and skip that execution end.
-      yield* Effect.logWarning("Declined an OpenCode form K Code cannot show.", {
+      yield* Effect.logWarning("Declined an OpenCode form Jaca cannot show.", {
         reason: mapped.unsupported,
       });
       const cancelled = yield* deliver(
@@ -3593,7 +3593,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       yield* finishTurn(asker, {
         status: "failed",
         failure: makeProviderFailure({
-          message: `OpenCode asked for ${mapped.unsupported}, which K Code can't show. The question was declined.`,
+          message: `OpenCode asked for ${mapped.unsupported}, which Jaca can't show. The question was declined.`,
           class: "provider_error",
         }),
       });
@@ -5083,7 +5083,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                       status: "failed",
                       failure: makeProviderFailure({
                         message:
-                          "OpenCode ended the turn with an error while K Code was reconnecting.",
+                          "OpenCode ended the turn with an error while Jaca was reconnecting.",
                         class: "provider_error",
                       }),
                     }
@@ -5633,8 +5633,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         if (operation === "fork" || prompt === undefined) {
           return yield* new ProviderAdapter.ProviderAdapterProtocolError({
             driver: OPENCODE_PROVIDER,
-            detail:
-              "K Code could not locate the exact turn boundary in this OpenCode conversation.",
+            detail: "Jaca could not locate the exact turn boundary in this OpenCode conversation.",
           });
         }
       }
@@ -6065,7 +6064,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
               // Longer than OpenCode tries, so that it is not cut short.
               Effect.timeout("1 minute"),
               Effect.catchCause((cause) =>
-                Effect.logWarning("Could not add K Code's MCP server to OpenCode.", cause).pipe(
+                Effect.logWarning("Could not add Jaca's MCP server to OpenCode.", cause).pipe(
                   Effect.as(false),
                 ),
               ),
@@ -6078,7 +6077,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           Effect.timeoutOrElse({
             duration: INVENTORY_TIMEOUT,
             orElse: () =>
-              Effect.logWarning("K Code's MCP server in OpenCode is still starting.").pipe(
+              Effect.logWarning("Jaca's MCP server in OpenCode is still starting.").pipe(
                 Effect.as(false),
               ),
           }),
@@ -6482,7 +6481,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                         : {
                             status: "failed",
                             failure: makeProviderFailure({
-                              message: "K Code couldn't confirm how the OpenCode command ended.",
+                              message: "Jaca couldn't confirm how the OpenCode command ended.",
                               class: "provider_error",
                             }),
                           },

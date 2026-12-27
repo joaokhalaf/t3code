@@ -25,7 +25,7 @@ const { args, canRestart } = NodeWorkerThreads.workerData as DesktopWaylandOutpu
 
 function report(message: string): void {
   try {
-    NodeFS.writeSync(2, `K Code cannot start on Wayland: no display is connected. ${message}\n`);
+    NodeFS.writeSync(2, `Jaca cannot start on Wayland: no display is connected. ${message}\n`);
   } catch {
     // A closed stderr must not prevent the restart.
   }

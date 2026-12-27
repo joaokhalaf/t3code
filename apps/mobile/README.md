@@ -1,4 +1,4 @@
-# K Code Mobile
+# Jaca Mobile
 
 > [!NOTE]
 > To install the released app from the App Store or Google Play, see [Mobile app](../../docs/user/install.md#mobile-app). This guide covers building it from source.
@@ -10,9 +10,9 @@
 
 This app has three variants:
 
-- `development`: Expo dev client, installable side-by-side as `K Code Dev`
-- `preview`: persistent internal preview build, installable side-by-side as `K Code Preview`
-- `production`: store/release build as `K Code`
+- `development`: Expo dev client, installable side-by-side as `Jaca Dev`
+- `preview`: persistent internal preview build, installable side-by-side as `Jaca Preview`
+- `production`: store/release build as `Jaca`
 
 Run commands from `apps/mobile`.
 

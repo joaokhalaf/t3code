@@ -164,7 +164,7 @@ export function McpServerSheet(props: {
           ? gt`Add an MCP server`
           : mode.kind === "edit"
             ? gt`Edit ${{ server: mode.name }}`
-            : gt`Add ${{ server: mode.name }} to K Code`
+            : gt`Add ${{ server: mode.name }} to Jaca`
       }
       fullHeight
       open={finished === null}
@@ -210,7 +210,7 @@ export function McpServerSheet(props: {
     >
       <SheetFormScrollView ref={scroll}>
         {mode.kind === "add" ? (
-          <ListSection title={gt`How K Code reaches it`} separated>
+          <ListSection title={gt`How Jaca reaches it`} separated>
             <ListChoiceRow
               label={gt`Command`}
               selected={!http}
@@ -239,7 +239,7 @@ export function McpServerSheet(props: {
             }
             footer={[
               mode.kind === "import"
-                ? gt`Every agent gets it from K Code. The agent's own config stays as it is.`
+                ? gt`Every agent gets it from Jaca. The agent's own config stays as it is.`
                 : listed.length > 1
                   ? gt`Every agent on the environments you choose gets it.`
                   : m(
@@ -254,7 +254,7 @@ export function McpServerSheet(props: {
                 : []),
               ...(mode.kind === "import" && mode.server.dropped.length > 0
                 ? [
-                    gt`K Code doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`,
+                    gt`Jaca doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`,
                   ]
                 : []),
             ].join("\n")}
@@ -398,10 +398,10 @@ export function McpServerSheet(props: {
               footer={
                 draft.oauth.manual
                   ? [
-                      gt`Use a client you registered with the server, for servers such as Google's that don't let K Code register one.`,
+                      gt`Use a client you registered with the server, for servers such as Google's that don't let Jaca register one.`,
                       gt`Set the issuer only if it isn't the server itself, and the token endpoint only if it isn't on the issuer's address.`,
                     ].join("\n")
-                  : gt`K Code registers a client itself when the server signs in with OAuth and allows it.`
+                  : gt`Jaca registers a client itself when the server signs in with OAuth and allows it.`
               }
             >
               <ListChoiceRow

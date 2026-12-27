@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "K Code (Dev)" : "K Code";
+const APP_DISPLAY_NAME = isDevelopment ? "Jaca (Dev)" : "Jaca";
 const APP_BUNDLE_ID = isDevelopment
   ? `dev.khalaf.kcode.dev.${devBundleIdSuffix || "local"}`
   : "dev.khalaf.kcode";
@@ -268,8 +268,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "K Code captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "K Code reads project files you open in the desktop app.",
+      "Jaca captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "Jaca reads project files you open in the desktop app.",
   };
 }
 

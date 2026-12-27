@@ -425,8 +425,8 @@ export function linkPairingNotice(
       };
     case "offline":
       return {
-        title: resolve(msg`${{ target }} is not online in K Code.`),
-        detail: resolve(msg("Start K Code there, then reconnect to link without a pairing code.")),
+        title: resolve(msg`${{ target }} is not online in Jaca.`),
+        detail: resolve(msg("Start Jaca there, then reconnect to link without a pairing code.")),
         reconnect: true,
       };
   }

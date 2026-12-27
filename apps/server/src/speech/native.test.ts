@@ -119,11 +119,11 @@ it("returns streaming previews and final text from an isolated process", async (
     await model.feed(new Float32Array(512));
     expect(await model.finish()).toBe("fr");
     await model.begin(
-      { timestamps: "none", language: "fr", vocabulary: ["K Code", "GitHub"] },
+      { timestamps: "none", language: "fr", vocabulary: ["Jaca", "GitHub"] },
       false,
     );
     await model.feed(new Float32Array(512).fill(0.25));
-    expect(await model.finish()).toBe("K Code / GitHub");
+    expect(await model.finish()).toBe("Jaca / GitHub");
   } finally {
     await model.dispose();
   }

@@ -119,7 +119,7 @@ function Machine({ env }: { readonly env: EnvironmentWrappedStatus }) {
     ready: null,
     loading: gt`reading…`,
     offline: gt`offline`,
-    outdated: gt`update K Code there`,
+    outdated: gt`update Jaca there`,
     denied: gt`no access to its history`,
     failed: gt`could not be read`,
   }[env.status];
@@ -265,7 +265,7 @@ function StartPage({
   return (
     <>
       <StartSlide
-        title={isTooFew ? <T>Not enough prompts.</T> : <T>Your year in K Code.</T>}
+        title={isTooFew ? <T>Not enough prompts.</T> : <T>Your year in Jaca.</T>}
         machines={
           <>
             {machines.map((env) => (

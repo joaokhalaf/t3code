@@ -484,7 +484,7 @@ function ProviderDetail(props: {
             title={gt`Runtime`}
             footer={
               (row.driver === "grok" ? provider?.unavailableReason : undefined) ??
-              gt`This provider uses ${{ driver: String(row.driver) }}, which this version of K Code doesn't include. Its settings are kept.`
+              gt`This provider uses ${{ driver: String(row.driver) }}, which this version of Jaca doesn't include. Its settings are kept.`
             }
           >
             <ListRowLayout label={gt`Driver`} detail={String(row.driver)} />

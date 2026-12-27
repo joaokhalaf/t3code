@@ -520,7 +520,7 @@ function SidebarUpdateControl() {
       rows={everything.rows}
       notes={[
         ...(manualVersion
-          ? [gt`Update K Code to ${{ version: manualVersion }} manually on this machine.`]
+          ? [gt`Update Jaca to ${{ version: manualVersion }} manually on this machine.`]
           : []),
         ...(everything.uncheckedProvidersNote === null ? [] : [everything.uncheckedProvidersNote]),
       ]}

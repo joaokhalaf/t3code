@@ -19,7 +19,7 @@ class ClipboardUnfocusedError extends Schema.TaggedError<ClipboardUnfocusedError
   {},
 ) {
   override get message(): string {
-    return "K Code lost focus before the image was copied. Copy it again.";
+    return "Jaca lost focus before the image was copied. Copy it again.";
   }
 }
 
@@ -77,7 +77,7 @@ const releaseDroppedWrite = Effect.fn("ElectronClipboard.releaseDroppedWrite")(f
 
 /**
  * Wayland compositors silently drop a clipboard write from an app without the keyboard focus, and
- * wlroots ones also drop it from XWayland. Chromium still believes it owns the clipboard, so K Code
+ * wlroots ones also drop it from XWayland. Chromium still believes it owns the clipboard, so Jaca
  * then pastes the dropped copy over anything copied later in another app.
  */
 const writeFocused = Effect.fn("ElectronClipboard.writeFocused")(function* (

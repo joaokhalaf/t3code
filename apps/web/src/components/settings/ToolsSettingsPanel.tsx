@@ -616,7 +616,7 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from K Code`}
+        aria-label={gt`Remove ${{ server: name }} from Jaca`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
@@ -797,7 +797,7 @@ function McpGatewayServerRow({
               size="sm"
               variant="outline"
               disabled={!canEdit}
-              aria-label={gt`Turn ${{ server: server.name }} back on for agents in K Code`}
+              aria-label={gt`Turn ${{ server: server.name }} back on for agents in Jaca`}
               onClick={() =>
                 void save({
                   environmentId,
@@ -1031,7 +1031,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in K Code`}
+        aria-label={gt`Turn ${{ server: name }} back on for agents in Jaca`}
         disabled={!canSwitch || switchLockedReason !== undefined}
         onClick={() => {
           if (perServerUpdates) {
@@ -1060,8 +1060,8 @@ function AgentMcpServerRows({
       title={gt`Found in your agents`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to K Code without changing
-          their files.
+          Servers from your agents' own configs. Adding one copies it to Jaca without changing their
+          files.
         </T>
       }
       headerAction={filter}
@@ -1229,10 +1229,10 @@ function AgentMcpServerRows({
                     render={
                       <span className="inline-flex cursor-default items-center gap-1 text-xs leading-5 text-muted-foreground" />
                     }
-                    label={gt`Already in K Code.`}
+                    label={gt`Already in Jaca.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to K Code">Added</T>
+                    <T context="agent MCP server already added to Jaca">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1242,7 +1242,7 @@ function AgentMcpServerRows({
                         className="inline-flex cursor-default items-center gap-1.5 rounded-xs text-xs leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       />
                     }
-                    label={gt`Uses SSE, which K Code doesn't support.`}
+                    label={gt`Uses SSE, which Jaca doesn't support.`}
                   >
                     <span aria-hidden className="size-2 shrink-0 rounded-full bg-warning" />
                     <T context="agent MCP server uses unsupported transport">Unsupported</T>
@@ -1252,11 +1252,11 @@ function AgentMcpServerRows({
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={gt`Add ${{ server: server.name }} to K Code`}
+                      aria-label={gt`Add ${{ server: server.name }} to Jaca`}
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to K Code">Add</T>
+                      <T context="verb, adds an agent's MCP server to Jaca">Add</T>
                     </Button>
                   </EditControl>
                 )}

@@ -416,7 +416,7 @@ export const buildInitialPiProviderSnapshot = Effect.fn(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in K Code settings.",
+        message: "Pi is disabled in Jaca settings.",
       },
     });
   }
@@ -455,7 +455,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in K Code settings.",
+        message: "Pi is disabled in Jaca settings.",
       },
     });
   }
@@ -533,7 +533,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         version: null,
         status: "error",
         auth: { status: "unknown" },
-        message: "K Code could not determine the Pi version. Update Pi, then refresh its status.",
+        message: "Jaca could not determine the Pi version. Update Pi, then refresh its status.",
       },
     });
   }
@@ -608,7 +608,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         status: "ready",
         auth: { status: "unknown" },
         message:
-          "Pi is available, but K Code could not refresh its models and commands. The live session will retry startup.",
+          "Pi is available, but Jaca could not refresh its models and commands. The live session will retry startup.",
       },
     });
   }

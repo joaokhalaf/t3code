@@ -860,7 +860,7 @@ export const checkClaudeProviderStatus = Effect.fn("checkClaudeProviderStatus")(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Claude is disabled in K Code settings.",
+        message: "Claude is disabled in Jaca settings.",
       },
     });
   }
@@ -1133,7 +1133,7 @@ export const makePendingClaudeProvider = Effect.fn("ClaudeProvider.makePendingCl
           version: null,
           status: "warning",
           auth: { status: "unknown" },
-          message: "Claude is disabled in K Code settings.",
+          message: "Claude is disabled in Jaca settings.",
         },
       });
     }

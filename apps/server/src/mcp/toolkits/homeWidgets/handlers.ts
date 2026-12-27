@@ -7,7 +7,7 @@ import * as McpToolAccess from "../../McpToolAccess.ts";
 import { HomeWidgetToolkit } from "./tools.ts";
 
 const PLACEMENT =
-  "Saved. On their phone, the user long-presses the Home Screen, adds the K Code widget, and picks this one by title. It updates when the K Code app syncs.";
+  "Saved. On their phone, the user long-presses the Home Screen, adds the Jaca widget, and picks this one by title. It updates when the Jaca app syncs.";
 
 const toFailure = (error: HomeWidgetError) =>
   new OrchestratorMcpFailure({ code: "invalid_request", message: error.message });

@@ -46,7 +46,7 @@ const canReadWrapped = (session: Extract<SessionState, { readonly _tag: "Success
   sessionGrantsScope(session.value, AuthOrchestrationReadScope);
 
 /**
- * What a machine can add to Wrapped. `outdated` runs a K Code from before Wrapped, and `denied`
+ * What a machine can add to Wrapped. `outdated` runs a Jaca from before Wrapped, and `denied`
  * is connected without permission to read its history.
  */
 export type WrappedMachineStatus =
@@ -170,7 +170,7 @@ export interface WrappedView {
   readonly isLoading: boolean;
   /** Everything the ready machines know, as one year. Null while `isPending`. */
   readonly report: WrappedReport | null;
-  /** Agents that wait for permission before their spend outside K Code can count. */
+  /** Agents that wait for permission before their spend outside Jaca can count. */
   readonly accessPrompts: ReadonlyArray<UsageAccessPrompt>;
 }
 
@@ -273,7 +273,7 @@ export function createWrappedViewAtom(options: WrappedAtomOptions) {
         const result = get(
           options.server.usageSummary({
             environmentId,
-            // K Code's own spend starts and ends on UTC days, so the rest has to as well.
+            // Jaca's own spend starts and ends on UTC days, so the rest has to as well.
             input: { sinceDay: utcDay(sinceAt), untilDay: utcDay(LAST_AT), timeZone: "UTC" },
           }),
         );
@@ -292,7 +292,7 @@ export function createWrappedViewAtom(options: WrappedAtomOptions) {
         })) {
           accessPrompts.push({ environmentId, environmentLabel: label, instanceId, driver });
         }
-        // Half a scan would make K Code's share look too large.
+        // Half a scan would make Jaca's share look too large.
         return isScanning ? null : result.value;
       };
       const counted =

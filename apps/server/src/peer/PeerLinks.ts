@@ -97,7 +97,7 @@ export interface ResolvedPeerLink {
 }
 
 /** What a link's session is called in the peer's Connections, before this environment's label. */
-export const LINK_CLIENT_NAME_PREFIX = "K Code · ";
+export const LINK_CLIENT_NAME_PREFIX = "Jaca · ";
 
 /**
  * Links from this environment to others. Linking signs this environment in to
@@ -262,7 +262,7 @@ export class LinkedPeerSilent extends PeerLinkError.extend<LinkedPeerSilent>("Li
 }
 export const isLinkedPeerSilent = Schema.is(LinkedPeerSilent);
 
-/** Why `origin` did not answer as K Code, short enough for a toast. Never echoes a body. */
+/** Why `origin` did not answer as Jaca, short enough for a toast. Never echoes a body. */
 const probeFailure = (
   origin: string,
   error: HttpClientError.HttpClientError | Schema.SchemaError | Cause.TimeoutError,
@@ -284,7 +284,7 @@ const probeFailure = (
   }
   return new PeerLinkError({
     reason: "not_a_t3_environment",
-    message: `${origin} answered, but not as a K Code environment this version understands.`,
+    message: `${origin} answered, but not as a Jaca environment this version understands.`,
   });
 };
 
@@ -348,7 +348,7 @@ const make = Effect.gen(function* () {
       Effect.provideService(HttpClient.HttpClient, peerHttpClient),
     );
 
-  /** The environment answering at `origin`, or why nothing there answers as K Code. */
+  /** The environment answering at `origin`, or why nothing there answers as Jaca. */
   const probe = (origin: string, retryDelay = Duration.seconds(1)) => {
     const timeout = probeTimeout(origin);
     return clientFor(origin).pipe(
@@ -671,7 +671,7 @@ const make = Effect.gen(function* () {
     if (!linkLimitsHold(peer)) {
       return yield* new PeerLinkError({
         reason: "incompatible",
-        message: `${peer.label} runs a K Code version that cannot keep a linked agent's limits. Update it, then link again.`,
+        message: `${peer.label} runs a Jaca version that cannot keep a linked agent's limits. Update it, then link again.`,
       });
     }
     const issued = yield* signIn(primary, input, `${LINK_CLIENT_NAME_PREFIX}${self.label}`);
@@ -953,7 +953,7 @@ const make = Effect.gen(function* () {
       if (!linkLimitsHold(peer)) {
         return yield* new PeerLinkError({
           reason: "incompatible",
-          message: `${link.label} runs a K Code version that cannot keep a linked agent's limits. Update it, then link again.`,
+          message: `${link.label} runs a Jaca version that cannot keep a linked agent's limits. Update it, then link again.`,
         });
       }
       return {

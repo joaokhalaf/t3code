@@ -20,7 +20,7 @@ import { ProvidersSection, RoutesSection, ServerUpdateSection } from "./Environm
 import { SharedThreadsSection } from "./SharedThreadsSection.tsx";
 import { ConnectionEnvironmentRow, setEnvironmentPinned } from "./EnvironmentRows.tsx";
 
-/** apps/mobile's environment detail page: connection, routes, K Code updates and providers. */
+/** apps/mobile's environment detail page: connection, routes, Jaca updates and providers. */
 export function EnvironmentScreen() {
   const theme = useTheme();
   const m = useMessages();

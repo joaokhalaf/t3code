@@ -884,7 +884,7 @@ export function toolActionLabel(
     case "recheck":
       return msg("Check again");
     case "add":
-      return msg({ context: "verb, adds an agent's MCP server to K Code" })`Add`;
+      return msg({ context: "verb, adds an agent's MCP server to Jaca" })`Add`;
     case "add-copy":
       return msg("Add the agents' own copy");
     case "turn-on":
@@ -1064,10 +1064,10 @@ export function toolRemovalCopy(
             environments: labels(cells.map((cell) => cell.environment)),
           }}`,
         ]
-      : [msg("Agents stop getting it from K Code.")]),
+      : [msg("Agents stop getting it from Jaca.")]),
     ...(kept.length > 0 ? [msg`It stays on: ${{ environments: labels(kept) }}`] : []),
     ...(cells.some((cell) => cell.config?.transport.type === "http")
-      ? [msg("K Code signs out unless another configuration uses this sign-in.")]
+      ? [msg("Jaca signs out unless another configuration uses this sign-in.")]
       : []),
   ];
 }
@@ -1323,7 +1323,7 @@ export const toolAgentWhere = ({ environments }: ToolAgent): string | Msg =>
 
 /** What the agents section explains: turning a copy off only where the page offers it. */
 export const toolAgentsCopy = (row: ToolRow, projectSelected: boolean): ReadonlyArray<string> => [
-  msg("These are in the agents' own configs, which K Code never changes."),
+  msg("These are in the agents' own configs, which Jaca never changes."),
   ...(row.cells.some(
     (cell) =>
       cell.config === undefined &&

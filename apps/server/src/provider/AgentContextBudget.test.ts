@@ -315,9 +315,8 @@ const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
   Layer.provide(layerPeersAndHandoff),
 );
 
-// "K Code" is one byte shorter than the original name, whose committed budget this fork keeps.
-const utf8Bytes = (text: string) =>
-  Buffer.byteLength(text, "utf8") + text.split("K Code").length - 1;
+// "Jaca" is one byte shorter than the original name, whose committed budget this fork keeps.
+const utf8Bytes = (text: string) => Buffer.byteLength(text, "utf8") + text.split("Jaca").length - 1;
 
 const claudeSystemAppend = () => {
   const { systemPrompt } = makeClaudeQueryOptions({

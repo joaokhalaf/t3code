@@ -1380,7 +1380,7 @@ export const make = Effect.gen(function* () {
       ),
   );
 
-  // A checkout outside K Code, such as `git switch` in the terminal, calls no refresh RPC.
+  // A checkout outside Jaca, such as `git switch` in the terminal, calls no refresh RPC.
   // Rereading remote too, without a fetch, sends the new branch with its own PR and counts.
   const publishCheckedOutRef = Effect.fn("VcsStatusBroadcaster.publishCheckedOutRef")(function* (
     cwd: string,

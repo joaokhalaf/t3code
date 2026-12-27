@@ -173,11 +173,11 @@ function McpServerForm({
             ? gt`Add an MCP server`
             : mode.kind === "edit"
               ? gt`Edit ${{ server: mode.name }}`
-              : gt`Add ${{ server: mode.name }} to K Code`}
+              : gt`Add ${{ server: mode.name }} to Jaca`}
         </DialogTitle>
         <DialogDescription>
           {mode.kind === "import" ? (
-            <T>Every agent gets it from K Code. The agent's own config stays as it is.</T>
+            <T>Every agent gets it from Jaca. The agent's own config stays as it is.</T>
           ) : (
             m(mode.kind === "edit" && mode.projectId ? PROJECT_AGENTS_NOTE : EVERY_AGENT_NOTE)
           )}
@@ -205,7 +205,7 @@ function McpServerForm({
           </Field>
           {mode.kind === "add" ? (
             <ToggleGroup
-              aria-label={gt`How K Code reaches it`}
+              aria-label={gt`How Jaca reaches it`}
               value={[draft.kind]}
               onValueChange={(values) => {
                 const kind = values[0];
@@ -341,11 +341,11 @@ function McpServerForm({
                 {draft.oauth.manual ? (
                   <T>
                     Use a client you registered with the server, for servers such as Google's that
-                    don't let K Code register one.
+                    don't let Jaca register one.
                   </T>
                 ) : (
                   <T>
-                    K Code registers a client itself when the server signs in with OAuth and allows
+                    Jaca registers a client itself when the server signs in with OAuth and allows
                     it.
                   </T>
                 )}
@@ -420,7 +420,7 @@ function McpServerForm({
           ) : null}
           {mode.kind === "import" && mode.server.dropped.length > 0 ? (
             <p className="text-xs text-muted-foreground">
-              {gt`K Code doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
+              {gt`Jaca doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
             </p>
           ) : null}
           {removed ? (

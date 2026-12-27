@@ -9,7 +9,7 @@ import * as NodePath from "node:path";
 import * as NodeUtil from "node:util";
 
 const UPSTREAM_NAME = "T3 Code";
-const NAME = "K Code";
+const NAME = "Jaca";
 const root = NodePath.resolve(process.argv[2] ?? NodePath.join(import.meta.dirname, ".."));
 const TRANSLATED_APPS = ["apps/web", "apps/mobile", "apps/desktop"];
 const PATHS = [
@@ -41,10 +41,22 @@ const rename = (text: string) =>
   );
 const readCatalog = (file: string): Catalog => JSON.parse(NodeFS.readFileSync(file, "utf8"));
 
+// Formatting a renamed line can join two pieces of text that the longer name kept apart.
+function joinText(message: unknown): unknown {
+  if (!Array.isArray(message)) return message;
+  const parts: unknown[] = [];
+  for (const part of message) {
+    const last = parts.at(-1);
+    if (typeof part === "string" && typeof last === "string") parts.splice(-1, 1, last + part);
+    else parts.push(joinText(part));
+  }
+  return parts;
+}
+
 function keysByMessage(catalog: Catalog): Map<string, string[]> {
   const keys = new Map<string, string[]>();
   for (const [key, message] of Object.entries(catalog)) {
-    const text = rename(JSON.stringify(message));
+    const text = rename(JSON.stringify(joinText(message)));
     keys.set(text, [...(keys.get(text) ?? []), key]);
   }
   return keys;
@@ -89,6 +101,11 @@ const files = [...new Set([...named, ...linked])];
 console.log(`Renamed ${files.length} files.`);
 
 const run = NodeUtil.promisify(NodeChildProcess.execFile);
+const format = (names: ReadonlyArray<string>) =>
+  run("vp", ["fmt", "--write", ...names], { cwd: root, maxBuffer: 1 << 28 });
+
+// The keys hash the formatted text, so this comes before the catalogs.
+await format(files);
 
 async function moveTranslations(app: string, before: ReadonlyMap<string, Catalog>) {
   const cwd = NodePath.join(root, app);
@@ -121,8 +138,4 @@ async function moveTranslations(app: string, before: ReadonlyMap<string, Catalog
 
 await Promise.all([...catalogsBefore].map(([app, before]) => moveTranslations(app, before)));
 
-const formatted = new Set([
-  ...files,
-  ...[...catalogsBefore.values()].flatMap((c) => [...c.keys()]),
-]);
-await run("vp", ["fmt", "--write", ...formatted], { cwd: root, maxBuffer: 1 << 28 });
+await format([...catalogsBefore.values()].flatMap((catalogs) => [...catalogs.keys()]));

@@ -151,7 +151,7 @@ describe("DesktopWslBackend", () => {
 
       yield* recordOwnershipFailure({});
       const refusal = yield* backend.lastPreflightError;
-      assert.include(Option.getOrThrow(refusal), "Another K Code server");
+      assert.include(Option.getOrThrow(refusal), "Another Jaca server");
       yield* backend.reconcile;
       assert.equal(startCount, 1);
       assert.deepEqual(yield* backend.lastPreflightError, refusal);

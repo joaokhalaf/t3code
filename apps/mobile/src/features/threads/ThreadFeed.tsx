@@ -2057,7 +2057,7 @@ function ThreadAutomationMessageRow(props: {
   );
 }
 
-/** Leads with why K Code compacted, when it did so without being asked. */
+/** Leads with why Jaca compacted, when it did so without being asked. */
 function compactionLabel(
   label: string,
   title: string | undefined,
@@ -2921,7 +2921,7 @@ function renderFeedEntry(
         >
           {presentation.attribution === "t3code" ? (
             <Text className="mb-1 pr-1 font-t3-medium text-2xs text-foreground-muted opacity-60">
-              {m(msg("Sent by K Code"))}
+              {m(msg("Sent by Jaca"))}
             </Text>
           ) : null}
           {presentation.guestName !== undefined ? (
@@ -3922,7 +3922,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
       path: fileRoutePathSegments(path),
     });
   };
-  // The message's own server serves K Code, so its thread routes open here too.
+  // The message's own server serves Jaca, so its thread routes open here too.
   const parseMessageThreadLink = (href: string) => {
     const connection = appAtomRegistry.get(
       environmentSession.preparedConnectionValueAtom(props.environmentId),

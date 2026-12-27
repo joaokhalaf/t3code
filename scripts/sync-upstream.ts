@@ -18,7 +18,7 @@ const DEPENDENCIES = [
   "scripts",
 ];
 
-// K Code's own text. Upstream's edits to its version of these say nothing about ours.
+// Jaca's own text. Upstream's edits to its version of these say nothing about ours.
 const KEPT = ["README.md", "TRADEMARK.md"];
 
 function git(args: ReadonlyArray<string>, cwd = root): string {
@@ -30,7 +30,7 @@ function git(args: ReadonlyArray<string>, cwd = root): string {
   }).trim();
 }
 
-/** Commits `source` as K Code would hold it, without touching any branch. */
+/** Commits `source` as Jaca would hold it, without touching any branch. */
 function rebranded(source: string, ours: string, directory: string): string {
   const checkout = NodePath.join(directory, source);
   git(["worktree", "add", "--detach", "--no-checkout", checkout, source]);

@@ -124,7 +124,7 @@ export const makePendingCopilotProvider = Effect.fn("makePendingCopilotProvider"
     auth: { status: "unknown" },
     message: settings.enabled
       ? "Checking GitHub Copilot CLI availability..."
-      : "GitHub Copilot is disabled in K Code settings.",
+      : "GitHub Copilot is disabled in Jaca settings.",
   });
 });
 

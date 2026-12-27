@@ -90,11 +90,11 @@ export function resolveProviderCompatibility(
       : "unknown";
   const message =
     status === "broken"
-      ? "This provider version is known to be incompatible with this K Code release."
+      ? "This provider version is known to be incompatible with this Jaca release."
       : status === "unsupported"
-        ? "This provider version is outside the supported range for this K Code release."
+        ? "This provider version is outside the supported range for this Jaca release."
         : status === "graceful"
-          ? "This provider version has limited compatibility with this K Code release."
+          ? "This provider version has limited compatibility with this Jaca release."
           : null;
   const recommendedVersion = policy.recommendedVersion ?? null;
   const recommendedRange = policy.recommendedRange ?? null;

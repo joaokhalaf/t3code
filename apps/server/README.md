@@ -1,3 +1,3 @@
 # Server
 
-Node.js WebSocket server for the K Code app.
+Node.js WebSocket server for the Jaca app.

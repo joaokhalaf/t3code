@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- a one-off asset script outside any Effect runtime
 /**
- * Renders the K Code icon into every PNG, ICO and SVG the builds read, under upstream's file
+ * Renders the Jaca icon into every PNG, ICO and SVG the builds read, under upstream's file
  * names so that an upstream merge does not bring its logo back unnoticed. Rerun it after one.
  *
  *   node apps/web/scripts/render-icons.ts
@@ -19,15 +19,15 @@ import {
 const root = NodePath.join(import.meta.dirname, "../../..");
 
 const read = (path: string) => NodeFS.readFileSync(NodePath.join(root, path), "utf8");
-const large = read("assets/kcode/icon.svg");
-const small = read("assets/kcode/icon-small.svg");
-// Letters this small turn to noise, so small sizes use solid shapes.
-const SOLID_BELOW = 64;
+const large = read("assets/jaca/icon.svg");
+const small = read("assets/jaca/icon-small.svg");
+// Small sizes drop the border and fill more of the square.
+const SMALL_BELOW = 64;
 
 const browser = await chromium.launch();
 async function png(size: number, square = false): Promise<Buffer> {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
-  const svg = size < SOLID_BELOW ? small : large;
+  const svg = size < SMALL_BELOW ? small : large;
   await page.setContent(
     `<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${
       square ? svg.replace(/ rx="\d+"/, "") : svg

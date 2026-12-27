@@ -134,7 +134,7 @@ const makeHandler = Effect.gen(function* () {
       return HttpServerResponse.jsonUnsafe(
         {
           error: "invalid_mcp_credential",
-          message: "A valid K Code MCP credential is required.",
+          message: "A valid Jaca MCP credential is required.",
         },
         {
           status: 401,
@@ -263,7 +263,7 @@ const makeHandler = Effect.gen(function* () {
         if (body !== undefined && !isHandshake(body)) {
           yield* notices.announce(scope.thread.threadId, name);
         }
-        return refuse(401, "mcp_sign_in_required", `Sign in to ${name} in K Code, then try again.`);
+        return refuse(401, "mcp_sign_in_required", `Sign in to ${name} in Jaca, then try again.`);
       }),
     ).pipe(Effect.map((result) => result?.value ?? revokedResponse));
 
