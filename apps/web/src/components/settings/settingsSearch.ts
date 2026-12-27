@@ -1422,6 +1422,13 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "claude-plugins",
+    title: msg("Claude plugins"),
+    to: "/settings/tools",
+    scope: "environment",
+    searchTerms: [msg("claude code plugin marketplace catalog install uninstall skills")],
+  },
+  {
     id: "agent-browser-access",
     title: msg("Agent browser access"),
     to: "/settings/browser",

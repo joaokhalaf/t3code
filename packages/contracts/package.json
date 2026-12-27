@@ -93,7 +93,8 @@
     "./worktreeMcp": "./src/worktreeMcp.ts",
     "./worktreeSetup": "./src/worktreeSetup.ts",
     "./wrapped": "./src/wrapped.ts",
-    "./whiteboard": "./src/whiteboard.ts"
+    "./whiteboard": "./src/whiteboard.ts",
+    "./claudePlugins": "./src/claudePlugins.ts"
   },
   "dependencies": {
     "effect": "catalog:"

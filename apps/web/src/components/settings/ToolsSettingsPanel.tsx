@@ -12,6 +12,7 @@ import type { McpGatewayServer } from "@t3tools/contracts/provider";
 import { codexMcpToolApprovalKey, type ServerSettings } from "@t3tools/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@t3tools/client-runtime/state/shared-settings";
+import { ClaudePluginsSection } from "./ClaudePluginsSection";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
@@ -326,6 +327,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
           onImport={servers.importServer}
         />
       ) : null}
+      {canManage && !projectScoped ? <ClaudePluginsSection environmentId={environmentId} /> : null}
       {rememberedApprovals.length > 0 ? (
         <FoldedSettingsSection
           id="remembered-tool-approvals"

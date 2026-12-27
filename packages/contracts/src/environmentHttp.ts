@@ -124,6 +124,12 @@ import {
   RelayLinkProofRequest,
 } from "./relay.ts";
 import {
+  ClaudePluginChange,
+  ClaudePluginChangeResult,
+  ClaudePluginSearch,
+  ClaudePluginSearchResult,
+} from "./claudePlugins.ts";
+import {
   Whiteboard,
   WhiteboardListRequest,
   WhiteboardListResult,
@@ -903,6 +909,24 @@ class EnvironmentWhiteboardsHttpApi extends HttpApiGroup.make("whiteboards")
     }).middleware(EnvironmentAuthenticatedAuth),
   ) {}
 
+class EnvironmentClaudePluginsHttpApi extends HttpApiGroup.make("claudePlugins")
+  .add(
+    HttpApiEndpoint.post("search", "/api/claude-plugins/search", {
+      headers: OptionalBearerHeaders,
+      payload: ClaudePluginSearch,
+      success: ClaudePluginSearchResult,
+      error: EnvironmentScopedOperationErrors,
+    }).middleware(EnvironmentAuthenticatedAuth),
+  )
+  .add(
+    HttpApiEndpoint.post("change", "/api/claude-plugins/change", {
+      headers: OptionalBearerHeaders,
+      payload: ClaudePluginChange,
+      success: ClaudePluginChangeResult,
+      error: EnvironmentScopedOperationErrors,
+    }).middleware(EnvironmentAuthenticatedAuth),
+  ) {}
+
 export class EnvironmentVoiceBodyLimit extends HttpApiMiddleware.Service<EnvironmentVoiceBodyLimit>()(
   "EnvironmentVoiceBodyLimit",
   { error: EnvironmentRequestInvalidError },
@@ -1267,6 +1291,7 @@ export class EnvironmentHttpApi extends HttpApi.make("environment")
   .add(EnvironmentPullRequestsHttpApi)
   .add(EnvironmentPreviewHttpApi)
   .add(EnvironmentWhiteboardsHttpApi)
+  .add(EnvironmentClaudePluginsHttpApi)
   .add(EnvironmentProjectsHttpApi)
   .add(EnvironmentVoiceHttpApi)
   .add(EnvironmentConnectHttpApi)
