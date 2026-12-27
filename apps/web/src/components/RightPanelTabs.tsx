@@ -41,6 +41,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import {
   Bot,
+  Presentation,
   CircleDotIcon,
   Smartphone,
   ChevronDown,
@@ -181,6 +182,8 @@ export interface RightPanelTabsProps {
   onAddDevice: () => void;
   /** Absent where subagents are not offered (e.g. non-thread pages). */
   onAddSubagents?: (() => void) | undefined;
+  /** Absent where whiteboards are not offered. */
+  onAddWhiteboard?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
   browserAvailable: boolean;
@@ -222,6 +225,7 @@ const SURFACE_DISABLED_REASONS = {
   pullRequests: msg("This thread has no linked items."),
   device: msg("Devices are only available from a thread."),
   subagents: msg("This thread has no subagents yet."),
+  whiteboard: msg("The whiteboard is only available when a project is open."),
   sideChat: msg("Side chats start after the first message."),
 } as const;
 
@@ -250,6 +254,7 @@ const SURFACE_UNAVAILABLE_HINTS = {
   pullRequests: msg("No linked items available."),
   device: msg("Available from a thread."),
   subagents: msg("No subagents in this thread yet."),
+  whiteboard: msg("Available when a project is open."),
   sideChat: msg("Available after the first message."),
 } as const;
 
@@ -376,6 +381,8 @@ function RightPanelEmptyState(props: {
   onAddDevice: () => void;
   /** Absent where subagents are not offered. */
   onAddSubagents?: (() => void) | undefined;
+  /** Absent where whiteboards are not offered. */
+  onAddWhiteboard?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
   browserAvailable: boolean;
@@ -453,6 +460,19 @@ function RightPanelEmptyState(props: {
       disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.device),
       onClick: props.onAddDevice,
     },
+    ...(props.onAddWhiteboard
+      ? [
+          {
+            label: msg("Whiteboard"),
+            description: msg("Draw with the agent and comment on prototypes."),
+            icon: Presentation,
+            shortcut: "W",
+            available: props.filesAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.whiteboard),
+            onClick: props.onAddWhiteboard,
+          },
+        ]
+      : []),
     ...(props.onAddSubagents
       ? [
           {
@@ -680,6 +700,8 @@ function surfaceTitle(
       return resolve(msg("Linked items"));
     case "subagents":
       return resolve(msg("Subagents"));
+    case "whiteboard":
+      return resolve(msg("Whiteboard"));
     case "issue":
       // A git host numbers its issues; a tracker with keys of its own, such as Linear, names them.
       return /^\d+$/.test(surface.key) ? `#${surface.key}` : surface.key;
@@ -797,6 +819,8 @@ function SurfaceIcon({
           ) : null}
         </>
       );
+    case "whiteboard":
+      return <Presentation className="size-3 shrink-0" />;
     case "issue":
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
     case "thread":
@@ -1426,6 +1450,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       disabledReason: messages(SURFACE_DISABLED_REASONS.device),
       onClick: props.onAddDevice,
     },
+    ...(props.onAddWhiteboard
+      ? [
+          {
+            label: msg("Whiteboard"),
+            icon: Presentation,
+            shortcut: "W",
+            available: props.filesAvailable,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.whiteboard),
+            onClick: props.onAddWhiteboard,
+          },
+        ]
+      : []),
     ...(props.onAddSubagents
       ? [
           {
@@ -1997,6 +2033,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddPullRequests={props.onAddPullRequests}
             onAddDevice={props.onAddDevice}
             onAddSubagents={props.onAddSubagents}
+            onAddWhiteboard={props.onAddWhiteboard}
             onAddSideChat={props.onAddSideChat}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}

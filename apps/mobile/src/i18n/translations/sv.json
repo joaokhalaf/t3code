@@ -3389,6 +3389,8 @@
   "0d15945149507ad6": [["count", "plural", { "one": ["Försökte förhandsvisa ", ["count"], " HTML-sida"], "other": ["Försökte förhandsvisa ", ["count"], " HTML-sidor"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "one": ["Renderade ", ["count"], " HTML-sida"], "other": ["Renderade ", ["count"], " HTML-sidor"] }]],
   "d3a26798256de86d": [["count", "plural", { "one": ["Försökte rendera ", ["count"], " HTML-sida"], "other": ["Försökte rendera ", ["count"], " HTML-sidor"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "one": ["Använde whiteboarden ", ["count"], " gång"], "other": ["Använde whiteboarden ", ["count"], " gånger"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "one": ["Försökte använda whiteboarden ", ["count"], " gång"], "other": ["Försökte använda whiteboarden ", ["count"], " gånger"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "one": ["Skickade ", ["count"], " meddelande"], "other": ["Skickade ", ["count"], " meddelanden"] }]],
   "d614e1263207ab30": [["count", "plural", { "one": ["Försökte skicka ", ["count"], " meddelande"], "other": ["Försökte skicka ", ["count"], " meddelanden"] }]],
   "8c1d2bab52241228": [["count", "plural", { "one": ["Listade trådar ", ["count"], " gång"], "other": ["Listade trådar ", ["count"], " gånger"] }]],

@@ -33,6 +33,7 @@ import { IssueGlyph } from "../issue/issuePresentation";
 import { getConfiguredPreviewUrls } from "../preview/previewEmptyStateLogic";
 import { pullRequestPanelContext } from "../pullRequest/pullRequestDetail.logic";
 import { PullRequestDetailGhost } from "../pullRequest/PullRequestGhosts";
+import { WhiteboardPanel } from "../whiteboard/WhiteboardPanel";
 import { PullRequestsUnavailableState } from "../pullRequest/PullRequestsUnavailableState";
 import { isOfficeDocumentSurface, keptDocumentSurfaceIds } from "./rightPanelKeptDocuments.logic";
 import {
@@ -409,6 +410,15 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
       );
     case "subagents":
       return <ThreadSubagentsPanel key={scopedThreadKey(threadRef)} threadRef={threadRef} />;
+    case "whiteboard":
+      return props.files.projectId ? (
+        <WhiteboardPanel
+          key={`${props.environmentId}:${props.files.projectId}`}
+          environmentId={props.environmentId}
+          projectId={props.files.projectId}
+          onAttachFile={props.files.onAttachFile}
+        />
+      ) : null;
     case "thread":
       // Not lazy: revealing a suspended tiptap editor tears down its view and crashes the composer.
       return (

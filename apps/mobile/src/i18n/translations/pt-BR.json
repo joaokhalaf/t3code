@@ -3395,6 +3395,8 @@
   "0d15945149507ad6": [["count", "plural", { "one": ["Tentou pré-visualizar ", ["count"], " página HTML"], "other": ["Tentou pré-visualizar ", ["count"], " páginas HTML"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "one": ["Renderizou ", ["count"], " página HTML"], "other": ["Renderizou ", ["count"], " páginas HTML"] }]],
   "d3a26798256de86d": [["count", "plural", { "one": ["Tentou renderizar ", ["count"], " página HTML"], "other": ["Tentou renderizar ", ["count"], " páginas HTML"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "one": ["Usou o quadro branco ", ["count"], " vez"], "other": ["Usou o quadro branco ", ["count"], " vezes"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "one": ["Tentou usar o quadro branco ", ["count"], " vez"], "other": ["Tentou usar o quadro branco ", ["count"], " vezes"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "one": ["Enviou ", ["count"], " mensagem"], "other": ["Enviou ", ["count"], " mensagens"] }]],
   "d614e1263207ab30": [["count", "plural", { "one": ["Tentou enviar ", ["count"], " mensagem"], "other": ["Tentou enviar ", ["count"], " mensagens"] }]],
   "8c1d2bab52241228": [["count", "plural", { "one": ["Listou as threads ", ["count"], " vez"], "other": ["Listou as threads ", ["count"], " vezes"] }]],

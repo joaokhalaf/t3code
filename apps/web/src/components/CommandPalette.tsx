@@ -63,6 +63,7 @@ import {
   AppWindowIcon,
   ArrowLeftIcon,
   BotIcon,
+  PresentationIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
   GiftIcon,
@@ -1800,6 +1801,19 @@ function OpenCommandPaletteDialog(props: {
       icon: <BotIcon className={ITEM_ICON_CLASS} />,
       run: async () => {
         useRightPanelStore.getState().open(threadRef, "subagents");
+      },
+    });
+  }
+
+  if (previewPanelThreadRef !== null && currentProjectId !== null) {
+    actionItems.push({
+      kind: "action",
+      value: "action:open-thread-whiteboard",
+      searchTerms: ["whiteboard", "board", "draw", "diagram", "prototype", "panel"],
+      title: gt`Show whiteboard`,
+      icon: <PresentationIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        useRightPanelStore.getState().open(previewPanelThreadRef, "whiteboard");
       },
     });
   }

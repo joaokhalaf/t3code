@@ -3423,6 +3423,8 @@
   "0d15945149507ad6": [["count", "plural", { "one": ["Versucht, eine Vorschau für ", ["count"], " HTML-Seite anzuzeigen"], "other": ["Versucht, eine Vorschau für ", ["count"], " HTML-Seiten anzuzeigen"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "one": [["count"], " HTML-Seite gerendert"], "other": [["count"], " HTML-Seiten gerendert"] }]],
   "d3a26798256de86d": [["count", "plural", { "one": ["Versucht, ", ["count"], " HTML-Seite zu rendern"], "other": ["Versucht, ", ["count"], " HTML-Seiten zu rendern"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "one": ["Whiteboard ", ["count"], "-mal verwendet"], "other": ["Whiteboard ", ["count"], "-mal verwendet"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "one": ["Versucht, das Whiteboard ", ["count"], "-mal zu verwenden"], "other": ["Versucht, das Whiteboard ", ["count"], "-mal zu verwenden"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "one": [["count"], " Nachricht gesendet"], "other": [["count"], " Nachrichten gesendet"] }]],
   "d614e1263207ab30": [["count", "plural", { "one": ["Versucht, ", ["count"], " Nachricht zu senden"], "other": ["Versucht, ", ["count"], " Nachrichten zu senden"] }]],
   "8c1d2bab52241228": [["count", "plural", { "one": ["Threads ", ["count"], "-mal aufgelistet"], "other": ["Threads ", ["count"], "-mal aufgelistet"] }]],

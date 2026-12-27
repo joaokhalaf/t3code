@@ -478,7 +478,7 @@ export const makeThreadFind = Effect.fn("makeThreadFind")(function* (
         WHERE thread_id IN (SELECT value FROM json_each(${yield* encodeThreadIds(sourceThreadIds)}))
           AND type = 'dynamic_tool' AND status = 'completed'
           AND inline_work_output = 1
-          AND (instr(toolName, 'html_render') > 0 OR toolName = 'execute')
+          AND (instr(toolName, 'html_render') > 0 OR instr(toolName, 'whiteboard_draw') > 0 OR toolName = 'execute')
       `;
       const byId = new Map(renders.map((render) => [render.turn_item_id, render]));
       const visuals = renders.length

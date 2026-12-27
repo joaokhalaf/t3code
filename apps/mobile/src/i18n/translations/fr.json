@@ -3395,6 +3395,8 @@
   "0d15945149507ad6": [["count", "plural", { "one": ["Tentative d’aperçu de ", ["count"], " page HTML"], "other": ["Tentative d’aperçu de ", ["count"], " pages HTML"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "one": [["count"], " page HTML rendue"], "other": [["count"], " pages HTML rendues"] }]],
   "d3a26798256de86d": [["count", "plural", { "one": ["Tentative de rendu de ", ["count"], " page HTML"], "other": ["Tentative de rendu de ", ["count"], " pages HTML"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "one": ["Tableau blanc utilisé ", ["count"], " fois"], "other": ["Tableau blanc utilisé ", ["count"], " fois"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "one": ["Tentative d'utiliser le tableau blanc ", ["count"], " fois"], "other": ["Tentative d'utiliser le tableau blanc ", ["count"], " fois"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "one": [["count"], " message envoyé"], "other": [["count"], " messages envoyés"] }]],
   "d614e1263207ab30": [["count", "plural", { "one": ["Tentative d’envoi de ", ["count"], " message"], "other": ["Tentative d’envoi de ", ["count"], " messages"] }]],
   "8c1d2bab52241228": [["count", "plural", { "one": ["Fils listés ", ["count"], " fois"], "other": ["Fils listés ", ["count"], " fois"] }]],

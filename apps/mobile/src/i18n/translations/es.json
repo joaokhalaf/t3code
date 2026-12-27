@@ -3395,6 +3395,8 @@
   "0d15945149507ad6": [["count", "plural", { "one": ["Intentó previsualizar ", ["count"], " página HTML"], "other": ["Intentó previsualizar ", ["count"], " páginas HTML"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "one": ["Renderizó ", ["count"], " página HTML"], "other": ["Renderizó ", ["count"], " páginas HTML"] }]],
   "d3a26798256de86d": [["count", "plural", { "one": ["Intentó renderizar ", ["count"], " página HTML"], "other": ["Intentó renderizar ", ["count"], " páginas HTML"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "one": ["Usó la pizarra ", ["count"], " vez"], "other": ["Usó la pizarra ", ["count"], " veces"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "one": ["Intentó usar la pizarra ", ["count"], " vez"], "other": ["Intentó usar la pizarra ", ["count"], " veces"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "one": ["Envió ", ["count"], " mensaje"], "other": ["Envió ", ["count"], " mensajes"] }]],
   "d614e1263207ab30": [["count", "plural", { "one": ["Intentó enviar ", ["count"], " mensaje"], "other": ["Intentó enviar ", ["count"], " mensajes"] }]],
   "8c1d2bab52241228": [["count", "plural", { "one": ["Listó hilos ", ["count"], " vez"], "other": ["Listó hilos ", ["count"], " veces"] }]],

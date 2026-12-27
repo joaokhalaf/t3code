@@ -123,6 +123,14 @@ import {
   RelayEnvironmentLinkProof,
   RelayLinkProofRequest,
 } from "./relay.ts";
+import {
+  Whiteboard,
+  WhiteboardListRequest,
+  WhiteboardListResult,
+  WhiteboardReference,
+  WhiteboardSaveRequest,
+  WhiteboardSummary,
+} from "./whiteboard.ts";
 
 const OptionalBearerHeaders = Schema.Struct({
   authorization: Schema.optionalKey(Schema.String),
@@ -855,6 +863,46 @@ class EnvironmentPreviewHttpApi extends HttpApiGroup.make("preview").add(
   }).middleware(EnvironmentAuthenticatedAuth),
 ) {}
 
+export class EnvironmentWhiteboardBodyLimit extends HttpApiMiddleware.Service<EnvironmentWhiteboardBodyLimit>()(
+  "EnvironmentWhiteboardBodyLimit",
+) {}
+
+class EnvironmentWhiteboardsHttpApi extends HttpApiGroup.make("whiteboards")
+  .add(
+    HttpApiEndpoint.post("list", "/api/whiteboards/list", {
+      headers: OptionalBearerHeaders,
+      payload: WhiteboardListRequest,
+      success: WhiteboardListResult,
+      error: EnvironmentScopedOperationErrors,
+    }).middleware(EnvironmentAuthenticatedAuth),
+  )
+  .add(
+    HttpApiEndpoint.post("read", "/api/whiteboards/read", {
+      headers: OptionalBearerHeaders,
+      payload: WhiteboardReference,
+      success: Schema.Struct({ board: Schema.NullOr(Whiteboard) }),
+      error: EnvironmentScopedOperationErrors,
+    }).middleware(EnvironmentAuthenticatedAuth),
+  )
+  .add(
+    HttpApiEndpoint.post("save", "/api/whiteboards/save", {
+      headers: OptionalBearerHeaders,
+      payload: WhiteboardSaveRequest,
+      success: WhiteboardSummary,
+      error: EnvironmentScopedOperationErrors,
+    })
+      .middleware(EnvironmentWhiteboardBodyLimit)
+      .middleware(EnvironmentAuthenticatedAuth),
+  )
+  .add(
+    HttpApiEndpoint.post("remove", "/api/whiteboards/remove", {
+      headers: OptionalBearerHeaders,
+      payload: WhiteboardReference,
+      success: HttpApiSchema.NoContent,
+      error: EnvironmentScopedOperationErrors,
+    }).middleware(EnvironmentAuthenticatedAuth),
+  ) {}
+
 export class EnvironmentVoiceBodyLimit extends HttpApiMiddleware.Service<EnvironmentVoiceBodyLimit>()(
   "EnvironmentVoiceBodyLimit",
   { error: EnvironmentRequestInvalidError },
@@ -1218,6 +1266,7 @@ export class EnvironmentHttpApi extends HttpApi.make("environment")
   .add(EnvironmentOrchestrationHttpApi)
   .add(EnvironmentPullRequestsHttpApi)
   .add(EnvironmentPreviewHttpApi)
+  .add(EnvironmentWhiteboardsHttpApi)
   .add(EnvironmentProjectsHttpApi)
   .add(EnvironmentVoiceHttpApi)
   .add(EnvironmentConnectHttpApi)

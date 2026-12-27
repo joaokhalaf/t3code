@@ -3402,6 +3402,8 @@
   "0d15945149507ad6": [["count", "plural", { "other": [["count"], " 件の HTML ページをプレビューしようとしました"] }]],
   "610a9e5faa8b697b": [["count", "plural", { "other": [["count"], " 件の HTML ページをレンダリングしました"] }]],
   "d3a26798256de86d": [["count", "plural", { "other": [["count"], " 件の HTML ページをレンダリングしようとしました"] }]],
+  "fef2376ca280fa1c": [["count", "plural", { "other": ["ホワイトボードを ", ["count"], " 回使用しました"] }]],
+  "dc63595fd1d0908a": [["count", "plural", { "other": ["ホワイトボードを ", ["count"], " 回使用しようとしました"] }]],
   "2fdb19ea67ff5c1b": [["count", "plural", { "other": [["count"], " 件のメッセージを送信しました"] }]],
   "d614e1263207ab30": [["count", "plural", { "other": [["count"], " 件のメッセージを送信しようとしました"] }]],
   "8c1d2bab52241228": [["count", "plural", { "other": ["スレッドを ", ["count"], " 回一覧表示しました"] }]],

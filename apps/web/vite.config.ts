@@ -20,6 +20,7 @@ import { testWorkerLimit } from "../../packages/shared/src/testing/workerLimit";
 import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses";
 import { desktopFrontendPlugin } from "./vite/desktopFrontend";
 import { tailwindPlugins } from "./vite/tailwind";
+import { whiteboardAssetsPlugin, whiteboardLinkBadgePlugin } from "./vite/whiteboardAssets";
 import { warmBundledDevPlugin } from "./vite/warmBundledDev";
 import { formatAppDisplayName, resolveWebAppStageLabel } from "./src/branding.logic";
 
@@ -442,6 +443,8 @@ export default defineConfig(({ command, mode }) => {
       chunkCycleGuardPlugin(),
       dropUnreferencedAssetsPlugin(),
       wholeCjkFontsOnlyPlugin(),
+      whiteboardAssetsPlugin(),
+      whiteboardLinkBadgePlugin(),
       builtDev
         ? undefined
         : thirdPartyLicensesPlugin({

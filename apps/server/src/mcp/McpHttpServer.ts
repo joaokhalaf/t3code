@@ -132,6 +132,15 @@ import * as HtmlHandlers from "./toolkits/html/handlers.ts";
 import { MessageToolkit } from "./toolkits/message/tools.ts";
 import * as MessageHandlers from "./toolkits/message/handlers.ts";
 import { HtmlPreviewTool, HtmlPreviewToolkit, HtmlRenderToolkit } from "./toolkits/html/tools.ts";
+import * as Whiteboards from "../whiteboard/Whiteboards.ts";
+import * as WhiteboardHandlers from "./toolkits/whiteboard/handlers.ts";
+import {
+  WhiteboardArtboardsToolkit,
+  WhiteboardDrawTool,
+  WhiteboardDrawToolkit,
+  WhiteboardReadTool,
+  WhiteboardReadToolkit,
+} from "./toolkits/whiteboard/tools.ts";
 import { MCP_HTTP_PATH } from "../httpCors.ts";
 import { requestUrl } from "../requestUrl.ts";
 import { routineSpan } from "@t3tools/shared/observability";
@@ -955,7 +964,8 @@ const registerPreviewSnapshot = Effect.fn("McpHttpServer.registerPreviewSnapshot
 });
 
 interface ImageToolResult {
-  readonly screenshot: {
+  /** Absent from a tool that can answer without its picture. */
+  readonly screenshot?: {
     readonly mimeType: "image/png";
     readonly data: string;
     readonly width: number;
@@ -1062,11 +1072,13 @@ const registerImageTool = Effect.fn("McpHttpServer.registerImageTool")(function*
               const { screenshot, ...rest } = encodedResult as ImageToolResult;
               const metadata = {
                 ...rest,
-                screenshot: {
-                  mimeType: screenshot.mimeType,
-                  width: screenshot.width,
-                  height: screenshot.height,
-                },
+                ...(screenshot && {
+                  screenshot: {
+                    mimeType: screenshot.mimeType,
+                    width: screenshot.width,
+                    height: screenshot.height,
+                  },
+                }),
               };
               return Effect.succeed(
                 new McpSchema.CallToolResult({
@@ -1074,11 +1086,15 @@ const registerImageTool = Effect.fn("McpHttpServer.registerImageTool")(function*
                   structuredContent: metadata,
                   content: [
                     { type: "text", text: JSON.stringify(metadata) },
-                    {
-                      type: "image" as const,
-                      data: new Uint8Array(Buffer.from(screenshot.data, "base64")),
-                      mimeType: screenshot.mimeType,
-                    },
+                    ...(screenshot
+                      ? [
+                          {
+                            type: "image" as const,
+                            data: new Uint8Array(Buffer.from(screenshot.data, "base64")),
+                            mimeType: screenshot.mimeType,
+                          },
+                        ]
+                      : []),
                   ],
                 }),
               );
@@ -1153,6 +1169,42 @@ const registerHtmlPreview = Effect.fn("McpHttpServer.registerHtmlPreview")(funct
         : "HTML preview failed.",
   );
 });
+
+const registerWhiteboardPictures = Effect.fn("McpHttpServer.registerWhiteboardPictures")(
+  function* () {
+    const services = yield* Effect.context<
+      | HtmlRender.HtmlRender
+      | ThreadManagementService.ThreadManagementService
+      | Whiteboards.Whiteboards
+    >();
+    const draw = yield* decodeAsAdvertised(WhiteboardDrawToolkit);
+    const read = yield* decodeAsAdvertised(WhiteboardReadToolkit);
+    const failureText = (error: unknown) =>
+      isOrchestratorMcpFailure(error)
+        ? error.message
+        : (parameterValidationMessage(error) ?? "The whiteboard failed.");
+    yield* registerImageTool(
+      WhiteboardDrawTool,
+      (payload) =>
+        draw
+          .handle("whiteboard_draw", payload)
+          .pipe(Stream.unwrap, Stream.run(Sink.last()), Effect.flatMap(Effect.fromOption)),
+      (effect) => effect.pipe(Effect.provide(services)),
+      "draw",
+      failureText,
+    );
+    yield* registerImageTool(
+      WhiteboardReadTool,
+      (payload) =>
+        read
+          .handle("whiteboard_read", payload)
+          .pipe(Stream.unwrap, Stream.run(Sink.last()), Effect.flatMap(Effect.fromOption)),
+      (effect) => effect.pipe(Effect.provide(services)),
+      "read",
+      failureText,
+    );
+  },
+);
 
 /**
  * Tools that hand work to another thread's agent: they create it, message it,
@@ -1641,6 +1693,16 @@ export const layerHtmlToolkit = Layer.mergeAll(
   imageToolRegistration(registerHtmlPreview(), HtmlHandlers.layerPreview),
 ).pipe(Layer.provide(HtmlRender.layer));
 
+const layerWhiteboardToolkit = Layer.mergeAll(
+  servedToolkitRegistration(WhiteboardArtboardsToolkit, WhiteboardHandlers.layerArtboards),
+  Layer.effectDiscard(
+    withToolAnalytics(withToolResultCapture(withToolSpans(registerWhiteboardPictures()))),
+  ).pipe(
+    Layer.provide(McpToolAccess.HandlersLayer.layer(WhiteboardHandlers.layerDraw)),
+    Layer.provide(McpToolAccess.HandlersLayer.layer(WhiteboardHandlers.layerRead)),
+  ),
+).pipe(Layer.provide(HtmlRender.layer), Layer.provide(Whiteboards.layer));
+
 const layerPreviewStandardToolkitRegistration = servedToolkitRegistration(
   PreviewStandardToolkit,
   PreviewHandlers.layerStandard,
@@ -1787,6 +1849,7 @@ export const layerTools = Layer.mergeAll(
   layerIssuesToolkit,
   layerDeviceToolkit,
   layerHtmlToolkit,
+  layerWhiteboardToolkit,
   layerMessageToolkit,
 );
 
