@@ -144,6 +144,19 @@ export const ASCII_ASTA = {
   css: DARK_BACKDROP_CSS + LIGHT_BACKDROP_CSS,
 } as const satisfies EnvironmentTheme;
 
+/** `ThemeDotBackground` draws these on a canvas, so there is no picture file. */
+const DOTS = {
+  ...DARK_ASCII,
+  css: `:root.dark { --theme-background-image: none; }${DARK_BACKDROP_CSS}`,
+} as const;
+export const DOT_THEMES = [
+  { ...DOTS, id: "dots-waves", name: "Dots Waves" },
+  { ...DOTS, id: "dots-aurora", name: "Dots Aurora" },
+  { ...DOTS, id: "dots-spiral", name: "Dots Spiral" },
+  { ...DOTS, id: "dots-jackfruit", name: "Dots Jackfruit" },
+  { ...DOTS, id: "dots-dog", name: "Dots Dog" },
+] as const satisfies ReadonlyArray<EnvironmentTheme>;
+
 const BACKGROUNDS: Readonly<Record<string, Readonly<Record<ThemeAppearance, string>>>> = {
   [ASCII_CROWN.id]: { dark: crownBackground, light: crownBackground },
   [ASCII_ASTA.id]: { dark: astaBackground, light: astaLightBackground },

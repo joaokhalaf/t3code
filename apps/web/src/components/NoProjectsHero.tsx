@@ -10,6 +10,7 @@ import { usePrimaryEnvironmentId } from "../state/environments";
 import { Button } from "./ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";
+import { ThemeDotBackground } from "./ThemeDotBackground";
 import { WorkspacePageHeader } from "./WorkspacePageHeader";
 
 export function NoProjectsHero() {
@@ -28,8 +29,9 @@ export function NoProjectsHero() {
     >
       <div
         data-empty-home
-        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden bg-background"
+        className="relative isolate flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden bg-background"
       >
+        <ThemeDotBackground behindMessages={false} />
         {/* The desktop window only moves where CSS opts in, so keep a titlebar strip. */}
         {isElectron ? <WorkspacePageHeader electron /> : null}
         <Empty size="hero" className="flex-1">

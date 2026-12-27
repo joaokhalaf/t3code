@@ -70,7 +70,14 @@ import {
   type MarkedText,
 } from "@t3tools/client-runtime/errors";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
-import { ASCII_ASTA, ASCII_CROWN, ASCII_GALAXY, ASCII_RIBBONS, ASCII_WHISKEY } from "./asciiThemes";
+import {
+  ASCII_ASTA,
+  ASCII_CROWN,
+  ASCII_GALAXY,
+  ASCII_RIBBONS,
+  ASCII_WHISKEY,
+  DOT_THEMES,
+} from "./asciiThemes";
 import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
@@ -549,6 +556,7 @@ export const ASCII_ASTA_THEME = environmentThemeDefinition(ASCII_ASTA);
 export const ASCII_RIBBONS_THEME = environmentThemeDefinition(ASCII_RIBBONS);
 export const ASCII_GALAXY_THEME = environmentThemeDefinition(ASCII_GALAXY);
 export const ASCII_WHISKEY_THEME = environmentThemeDefinition(ASCII_WHISKEY);
+export const DOT_THEME_DEFINITIONS = DOT_THEMES.map(environmentThemeDefinition);
 
 export const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [
   ASCII_CROWN_THEME,
@@ -556,6 +564,7 @@ export const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [
   ASCII_RIBBONS_THEME,
   ASCII_GALAXY_THEME,
   ASCII_WHISKEY_THEME,
+  ...DOT_THEME_DEFINITIONS,
   ...BUILT_IN_THEMES,
 ];
 
