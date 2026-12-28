@@ -21,6 +21,9 @@ const DEPENDENCIES = [
 // Jaca's own text. Upstream's edits to its version of these say nothing about ours.
 const KEPT = ["README.md", "TRADEMARK.md"];
 
+// Byte counts that both projects change all the time, so a line merge would always conflict.
+const BUDGET = "apps/server/src/provider/agentContextBudget.json";
+
 function git(args: ReadonlyArray<string>, cwd = root): string {
   return NodeChildProcess.execFileSync("git", args, {
     cwd,
@@ -30,8 +33,23 @@ function git(args: ReadonlyArray<string>, cwd = root): string {
   }).trim();
 }
 
+function budgetAt(commit: string): Record<string, number> {
+  return JSON.parse(git(["show", `${commit}:${BUDGET}`]));
+}
+
+/** Adds what upstream's text grew or shrank by to our own counts. The server's test measures it. */
+function mergedBudget(base: string, ours: string, upstream: string): string {
+  const before = budgetAt(base);
+  const own = budgetAt(ours);
+  const merged = Object.entries(budgetAt(upstream)).map(([key, bytes]) => [
+    key,
+    bytes + (own[key] ?? 0) - (before[key] ?? 0),
+  ]);
+  return `${JSON.stringify(Object.fromEntries(merged), null, 2)}\n`;
+}
+
 /** Commits `source` as Jaca would hold it, without touching any branch. */
-function rebranded(source: string, ours: string, directory: string): string {
+function rebranded(source: string, ours: string, directory: string, budget?: string): string {
   const checkout = NodePath.join(directory, source);
   git(["worktree", "add", "--detach", "--no-checkout", checkout, source]);
   try {
@@ -50,7 +68,8 @@ function rebranded(source: string, ours: string, directory: string): string {
       [NodePath.join(root, "scripts/rebrand.ts"), checkout],
       { stdio: "inherit" },
     );
-    git(["checkout", "--quiet", ours, "--", ...KEPT], checkout);
+    git(["checkout", "--quiet", ours, "--", ...KEPT, BUDGET], checkout);
+    if (budget !== undefined) NodeFS.writeFileSync(NodePath.join(checkout, BUDGET), budget);
     git(["add", "--update"], checkout);
     const tree = git(["write-tree"], checkout);
     return git(["commit-tree", tree, "-m", `Rebranded ${source}`]);
@@ -74,7 +93,7 @@ const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "kcode-sync-
 try {
   const ours = git(["rev-parse", "HEAD"]);
   const baseCommit = rebranded(base, ours, directory);
-  const theirs = rebranded(upstream, ours, directory);
+  const theirs = rebranded(upstream, ours, directory, mergedBudget(base, ours, upstream));
   const merge = NodeChildProcess.spawnSync(
     "git",
     [
