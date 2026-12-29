@@ -24,6 +24,19 @@ const KEPT = ["README.md", "TRADEMARK.md"];
 // Byte counts that both projects change all the time, so a line merge would always conflict.
 const BUDGET = "apps/server/src/provider/agentContextBudget.json";
 
+// Jaca's own folders, services and ids. Some files keep the original's on purpose, such as the mobile
+// apps', so each applies only to a file where our version no longer has the original name.
+const RENAMES: ReadonlyArray<readonly [original: RegExp, ours: string]> = [
+  [/com\.t3tools\.t3code/g, "dev.khalaf.kcode"],
+  [/pingdotgg\/t3code/g, "joaokhalaf/t3code"],
+  [/t3code-v2/g, "kcode"],
+  [/(?<=x-scheme-handler\/)t3code/g, "kcode"],
+  // The live home alone, for a file that keeps the `.t3` of a worktree.
+  [/(?<=~\/|\/home\/\w+\/|\b(?:HomeDirectory|homedir\(\)|home), ")\.t3(?![\w.-])/g, ".kcode"],
+  [/(?<![\w@)\]])\.t3(?![\w.-])/g, ".kcode"],
+  [/(?<![\w@.-]|pingdotgg\/|joaokhalaf\/)t3code(?![\w/])/g, "kcode"],
+];
+
 function git(args: ReadonlyArray<string>, cwd = root): string {
   return NodeChildProcess.execFileSync("git", args, {
     cwd,
@@ -48,6 +61,35 @@ function mergedBudget(base: string, ours: string, upstream: string): string {
   return `${JSON.stringify(Object.fromEntries(merged), null, 2)}\n`;
 }
 
+/** Repeats in `checkout` the renames our version made, so that they are not a difference to merge. */
+function repeatRenames(checkout: string, ours: string): void {
+  const changed = git(["diff", "--name-only", "--diff-filter=M", ours], checkout).split("\n");
+  const renamed = changed.filter((name) => {
+    const file = NodePath.join(checkout, name);
+    if (name === "" || name.endsWith(".json") || !NodeFS.lstatSync(file).isFile()) return false;
+    const text = NodeFS.readFileSync(file, "utf8");
+    if (!RENAMES.some(([original]) => text.search(original) !== -1)) return false;
+    const own = git(["show", `${ours}:${name}`]);
+    const result = RENAMES.reduce(
+      (current, [original, replacement]) =>
+        own.search(original) === -1 && own.includes(replacement)
+          ? current.replace(original, replacement)
+          : current,
+      text,
+    );
+    if (result === text) return false;
+    NodeFS.writeFileSync(file, result);
+    return true;
+  });
+  // A shorter name can make a wrapped line fit.
+  if (renamed.length > 0) {
+    NodeChildProcess.execFileSync("vp", ["fmt", "--write", ...renamed], {
+      cwd: checkout,
+      stdio: "inherit",
+    });
+  }
+}
+
 /** Commits `source` as Jaca would hold it, without touching any branch. */
 function rebranded(source: string, ours: string, directory: string, budget?: string): string {
   const checkout = NodePath.join(directory, source);
@@ -68,6 +110,7 @@ function rebranded(source: string, ours: string, directory: string, budget?: str
       [NodePath.join(root, "scripts/rebrand.ts"), checkout],
       { stdio: "inherit" },
     );
+    repeatRenames(checkout, ours);
     git(["checkout", "--quiet", ours, "--", ...KEPT, BUDGET], checkout);
     if (budget !== undefined) NodeFS.writeFileSync(NodePath.join(checkout, BUDGET), budget);
     git(["add", "--update"], checkout);
