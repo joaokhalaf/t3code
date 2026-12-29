@@ -3,7 +3,8 @@ name: Sync
 # Keeps main level with the original project. Nothing is ever sent there: every write is to this repository.
 on:
   schedule:
-    - cron: "41 */3 * * *"
+    # 06:41 in Brasília.
+    - cron: "41 9 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -72,10 +73,11 @@ jobs:
         run: |
           gh api -X PATCH "repos/$GH_REPO/git/refs/heads/main" -f sha="$COMMIT" -F force=false --silent
           gh api -X DELETE "repos/$GH_REPO/git/refs/heads/sync/upstream" --silent
-      - name: Release at most once a day
+      # Half a day, so a sync that GitHub starts earlier than the day before still releases.
+      - name: Release the update
         run: |
           latest=$(gh release list --exclude-drafts --limit 1 --json tagName,publishedAt \
-            --jq '.[0] // empty | select(now - (.publishedAt | fromdate) > 82800) | .tagName | ltrimstr("v")')
+            --jq '.[0] // empty | select(now - (.publishedAt | fromdate) > 43200) | .tagName | ltrimstr("v")')
           if [ -n "$latest" ]; then
             gh workflow run release.yml --ref main -f version="${latest%.*}.$((${latest##*.} + 1))"
           fi
