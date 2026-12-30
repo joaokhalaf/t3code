@@ -2,7 +2,16 @@
 
 Keep credentials in 1Password instead of storing raw values in T3 Code, and let agents request one-off secrets in a private card instead of chat history.
 
-> Note: **Settings → Secrets** is in preview and may not appear in every build. In-thread secret request cards from agents work everywhere.
+> Note: 1Password in **Settings → Secrets** is in preview and may not appear in every build. Saved API keys and in-thread secret request cards work everywhere.
+
+## Save API keys for agents
+
+Save a key once so you don't have to give it to every new thread. Open **Settings → Secrets → API keys → Add key** on web or desktop, name it like an environment variable (`OPENAI_API_KEY`), and enter the value.
+
+- Agents on that machine see the names in any thread and read a value only when a command needs it. Mention the key by name, or let the agent look.
+- After you save a key, its value is not shown again. **Replace** it with a new one, or **Remove** it so agents can no longer use it.
+- Keys are saved unencrypted in files only your user account can read. Any agent or program running as you can read them, so prefer keys with limited permissions and a spending cap.
+- Threads another machine started here with less than full access can't list saved keys.
 
 ## Connect 1Password
 

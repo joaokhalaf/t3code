@@ -513,6 +513,12 @@ import {
   SecretStorePastedInput,
   SecretStorePastedResult,
 } from "./secretRequest.ts";
+import {
+  KeyVaultError,
+  KeyVaultListResult,
+  KeyVaultRemoveInput,
+  KeyVaultSaveInput,
+} from "./keyVault.ts";
 import { AgentFeedbackAnswerInput, AgentFeedbackRequestError } from "./agentFeedback.ts";
 import {
   ProjectCloneActionInput,
@@ -734,6 +740,9 @@ export const WS_METHODS = {
   scheduledTasksRotateWebhookToken: "scheduledTasks.rotateWebhookToken",
   secretsAnswerRequest: "secrets.answerRequest",
   secretsStorePasted: "secrets.storePasted",
+  keyVaultList: "keyVault.list",
+  keyVaultSave: "keyVault.save",
+  keyVaultRemove: "keyVault.remove",
   agentFeedbackAnswerRequest: "agentFeedback.answerRequest",
   guestShareCreate: "guestShare.create",
   guestShareList: "guestShare.list",
@@ -2769,6 +2778,22 @@ const WsSecretsStorePastedRpc = Rpc.make(WS_METHODS.secretsStorePasted, {
   error: Schema.Union([SecretRequestError, EnvironmentAuthorizationError]),
 });
 
+const WsKeyVaultListRpc = Rpc.make(WS_METHODS.keyVaultList, {
+  payload: Schema.Struct({}),
+  success: KeyVaultListResult,
+  error: Schema.Union([KeyVaultError, EnvironmentAuthorizationError]),
+});
+
+const WsKeyVaultSaveRpc = Rpc.make(WS_METHODS.keyVaultSave, {
+  payload: KeyVaultSaveInput,
+  error: Schema.Union([KeyVaultError, EnvironmentAuthorizationError]),
+});
+
+const WsKeyVaultRemoveRpc = Rpc.make(WS_METHODS.keyVaultRemove, {
+  payload: KeyVaultRemoveInput,
+  error: Schema.Union([KeyVaultError, EnvironmentAuthorizationError]),
+});
+
 const WsAgentFeedbackAnswerRequestRpc = Rpc.make(WS_METHODS.agentFeedbackAnswerRequest, {
   payload: AgentFeedbackAnswerInput,
   error: Schema.Union([AgentFeedbackRequestError, EnvironmentAuthorizationError]),
@@ -2926,6 +2951,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsScheduledTasksRotateWebhookTokenRpc,
   WsSecretsAnswerRequestRpc,
   WsSecretsStorePastedRpc,
+  WsKeyVaultListRpc,
+  WsKeyVaultSaveRpc,
+  WsKeyVaultRemoveRpc,
   WsAgentFeedbackAnswerRequestRpc,
   WsScheduledTasksListWebhookDeliveriesRpc,
   WsScheduledTasksGetWebhookDeliveryRpc,

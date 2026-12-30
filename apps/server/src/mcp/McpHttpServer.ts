@@ -130,6 +130,8 @@ import {
   DeviceStandardToolkit,
 } from "./toolkits/device/tools.ts";
 import * as HtmlHandlers from "./toolkits/html/handlers.ts";
+import { KeyVaultToolkit } from "./toolkits/keyVault/tools.ts";
+import * as KeyVaultHandlers from "./toolkits/keyVault/handlers.ts";
 import { MessageToolkit } from "./toolkits/message/tools.ts";
 import * as MessageHandlers from "./toolkits/message/handlers.ts";
 import { HtmlPreviewTool, HtmlPreviewToolkit, HtmlRenderToolkit } from "./toolkits/html/tools.ts";
@@ -1748,6 +1750,11 @@ export const layerOrchestratorToolkit = servedToolkitRegistration(
 export const layerThreadToolkit = servedToolkitRegistration(ThreadToolkit, ThreadHandlers.layer);
 const layerWorkflowToolkit = servedToolkitRegistration(WorkflowToolkit, WorkflowHandlers.layer);
 
+export const layerKeyVaultToolkit = servedToolkitRegistration(
+  KeyVaultToolkit,
+  KeyVaultHandlers.layer,
+);
+
 export const layerMessageToolkit = servedToolkitRegistration(MessageToolkit, MessageHandlers.layer);
 
 const layerWorktreeToolkitRegistration = servedToolkitRegistration(
@@ -1873,6 +1880,7 @@ export const layerTools = Layer.mergeAll(
   layerHtmlToolkit,
   layerWhiteboardToolkit,
   layerMessageToolkit,
+  layerKeyVaultToolkit,
 );
 
 const enabledWhenFallbackClient = {

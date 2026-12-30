@@ -18,12 +18,24 @@ import {
   getThreadAutoSettlementSearchAvailability,
 } from "./settingsSearch";
 
-/** Any environment whose server enables secret providers; gates the Secrets page, nav and search. */
-export function useHasSecretProvidersEnvironment() {
+/** Any environment whose server enables secret providers. */
+function useHasSecretProvidersEnvironment() {
   const { environments } = useEnvironments();
   return environments.some((environment) =>
     hasFeatureFlag(environment.serverConfig, "secretProviders"),
   );
+}
+
+function useHasKeyVaultEnvironment() {
+  const { environments } = useEnvironments();
+  return environments.some((environment) => environment.serverConfig?.keyVault === true);
+}
+
+/** Gates the Secrets page and its sidebar entry. */
+export function useHasSecretsPage() {
+  const hasSecretProviders = useHasSecretProvidersEnvironment();
+  const hasKeyVault = useHasKeyVaultEnvironment();
+  return hasSecretProviders || hasKeyVault;
 }
 
 export function useAvailableSettingsSearchItems() {
@@ -64,6 +76,7 @@ export function useAvailableSettingsSearchItems() {
         environment.serverConfig.managedPolicy?.limits?.providers?.allowedDrivers === undefined,
     ) === true;
   const hasSecretProvidersEnvironment = useHasSecretProvidersEnvironment();
+  const hasKeyVaultEnvironment = useHasKeyVaultEnvironment();
   const hasThreadAutoSettlement =
     getThreadAutoSettlementSearchAvailability(environments).eligibleEnvironmentIds.length > 0;
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -100,5 +113,6 @@ export function useAvailableSettingsSearchItems() {
     hasTextGeneratorsEnvironment,
     hasPrimaryEnvironment: primaryEnvironmentId !== null,
     hasSecretProvidersEnvironment,
+    hasKeyVaultEnvironment,
   });
 }

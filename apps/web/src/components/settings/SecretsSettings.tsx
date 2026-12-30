@@ -5,6 +5,7 @@ import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 
+import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
 import { useEnvironmentSettings, useUpdateEnvironmentSettings } from "../../hooks/useSettings";
 import type { EnvironmentPresentation } from "../../state/environments";
 import { useEnvironmentSessionState } from "../../state/session";
@@ -19,6 +20,7 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
+import { KeyVaultSettings } from "./KeyVaultSettings";
 import { SecretProviderDialog } from "./SecretProviderDialog";
 import { classifySecretProvider } from "./SecretProviderDialog.logic";
 import { secretProviderUses } from "./SecretsSettings.logic";
@@ -46,11 +48,22 @@ export function SecretsSettingsPanel() {
   const setting = useSearchableSetting();
   const { scope, environment, configPending } = useSettingsScope();
   const connected = environment?.connection.phase === "connected";
+  const projectScoped = scope.kind === "project" || scope.kind === "checkout";
+  const hasVault = connected && environment.serverConfig?.keyVault === true;
   return (
     <SettingsPageContainer>
-      {connected &&
-      environment.serverConfig !== null &&
-      environment.serverConfig.secretProviderSettings !== true ? (
+      {hasVault ? (
+        <KeyVaultSettings
+          key={environment.environmentId}
+          environmentId={environment.environmentId}
+          environmentLabel={environment.label}
+          projectScoped={projectScoped}
+        />
+      ) : null}
+      {hasVault &&
+      !hasFeatureFlag(environment.serverConfig, "secretProviders") ? null : connected &&
+        environment.serverConfig !== null &&
+        environment.serverConfig.secretProviderSettings !== true ? (
         <SettingsSection {...setting("secret-providers")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
@@ -62,7 +75,7 @@ export function SecretsSettingsPanel() {
         <EnvironmentSecretProviders
           key={environment.environmentId}
           environment={environment}
-          projectScoped={scope.kind === "project" || scope.kind === "checkout"}
+          projectScoped={projectScoped}
         />
       ) : configPending ? (
         <SettingsSection {...setting("secret-providers")}>

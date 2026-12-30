@@ -1,3 +1,5 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {
   CommandId,
@@ -42,6 +44,7 @@ import {
   threadCreatedEvent,
 } from "../../../testkit/PersistenceFixtures.ts";
 import * as AssetSigner from "../../assets/AssetSigner.ts";
+import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../../config.ts";
 import { CodexProviderCapabilities } from "../../orchestration-v2/Adapters/CodexAdapterSupport.ts";
 import * as EffectWorker from "../../orchestration-v2/EffectWorker.ts";
@@ -59,6 +62,7 @@ import * as ThreadViewers from "../../orchestration-v2/ThreadViewers.ts";
 import * as PreviewBrowser from "../../preview/PreviewBrowser.ts";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import * as ScheduledTaskService from "../../scheduledTasks/ScheduledTaskService.ts";
+import * as KeyVault from "../../secrets/KeyVault.ts";
 import * as McpHttpServer from "../McpHttpServer.ts";
 import * as McpInvocationContext from "../McpInvocationContext.ts";
 import * as McpToolAccessTestkit from "../McpToolAccess.testkit.ts";
@@ -439,6 +443,60 @@ it.effect("captures send_to_user results for providers that drop MCP outputs", (
       ),
     ),
   ),
+);
+
+it.effect(
+  "lists saved keys to the user's own threads, not to outside clients or limited links",
+  () => {
+    const linkedThreadId = ThreadId.make("mcp-core-linked-thread");
+    const ownThread = McpToolAccessTestkit.liveThreadShell(threadId);
+    const linkedThread: OrchestrationV2ThreadShell = {
+      ...McpToolAccessTestkit.liveThreadShell(linkedThreadId, { runtimeMode: "auto" }),
+      linkOrigin: { sessionId: "laptop", label: "Laptop", access: "auto" },
+    };
+    return Effect.gen(function* () {
+      const server = yield* McpServer.McpServer;
+      const vault = yield* KeyVault.KeyVault;
+      yield* vault.save({ name: "OPENAI_API_KEY", value: "saved-value" });
+      const [saved] = yield* vault.list;
+      const list = (caller: McpInvocationContext.McpInvocationScope) =>
+        server
+          .callTool({ name: "key_vault", arguments: {} })
+          .pipe(
+            Effect.provideService(McpInvocationContext.McpInvocationContext, caller),
+            Effect.provideService(McpSchema.McpServerClient, client),
+          );
+      const listed = yield* list(scope);
+      expect(listed.structuredContent, JSON.stringify(listed)).toEqual({ keys: [saved] });
+      expect(JSON.stringify(listed)).not.toContain("saved-value");
+
+      const linked = { ...scope, thread: { ...scope.thread!, threadId: linkedThreadId } };
+      const refused = yield* list(linked);
+      expect(declaredFailure(refused)).toMatchObject({ code: "capability_denied" });
+      expect(JSON.stringify(refused)).not.toContain("OPENAI_API_KEY");
+      expect(yield* list(clientScope("full-access")).pipe(Effect.flip)).toMatchObject({
+        message: "Tool 'key_vault' not found",
+      });
+    }).pipe(
+      Effect.provide(
+        McpHttpServer.layerKeyVaultToolkit.pipe(
+          Layer.provideMerge(KeyVault.layer),
+          Layer.provide(ServerSecretStore.layer),
+          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-key-vault-" })),
+          Layer.provide(Layer.merge(NodeServices.layer, NodeCrypto.layer)),
+          Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+          Layer.provide(
+            layerCoreSupport({
+              wrapThreads: () => ({
+                getThreadShell: (id) =>
+                  Effect.succeed(id === linkedThreadId ? linkedThread : ownThread),
+              }),
+            }),
+          ),
+        ),
+      ),
+    );
+  },
 );
 
 it.effect("rejects an unknown organize target instead of archiving the calling thread", () => {

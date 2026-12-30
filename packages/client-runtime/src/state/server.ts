@@ -2310,6 +2310,20 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:secrets:store-pasted",
       tag: WS_METHODS.secretsStorePasted,
     }),
+    keyVault: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:key-vault:list",
+      tag: WS_METHODS.keyVaultList,
+      staleTimeMs: 0,
+      idleTtlMs: 0,
+    }),
+    saveVaultKey: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:key-vault:save",
+      tag: WS_METHODS.keyVaultSave,
+    }),
+    removeVaultKey: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:key-vault:remove",
+      tag: WS_METHODS.keyVaultRemove,
+    }),
     answerFeedbackRequest: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:agent-feedback:answer-request",
       tag: WS_METHODS.agentFeedbackAnswerRequest,
