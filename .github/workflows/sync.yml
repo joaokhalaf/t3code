@@ -21,8 +21,10 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      pull-requests: write
     outputs:
       commit: ${{ steps.merge.outputs.commit }}
+      conflicts: ${{ steps.merge.outputs.conflicts }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -40,12 +42,42 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           before=$(git rev-parse HEAD)
-          node scripts/sync-upstream.ts
+          status=0
+          node scripts/sync-upstream.ts --keep-conflicts || status=$?
+          if [ "$status" = 2 ]; then
+            echo "conflicts=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [ "$status" = 0 ] || exit "$status"
           after=$(git rev-parse HEAD)
           if [ "$before" != "$after" ]; then
             git push --force origin "HEAD:refs/heads/sync/upstream"
             echo "commit=$after" >> "$GITHUB_OUTPUT"
           fi
+      # An open pull request may already hold someone's resolution, so its branch is left alone.
+      - name: Open a pull request for the conflicts
+        if: steps.merge.outputs.conflicts == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --head sync/conflicts --state open --json url --jq '.[0].url // empty')
+          if [ -n "$open" ]; then
+            echo "Already open: $open"
+            exit 0
+          fi
+          files=$(git grep -lE '^<<<<<<< [0-9a-f]{40}$' HEAD -- ':!.repos' | sed 's/^HEAD:\(.*\)/- `\1`/')
+          git push --force origin "HEAD:refs/heads/sync/conflicts"
+          {
+            echo "O T3 Code mudou os mesmos trechos que o Jaca. A \`main\` só volta a ser atualizada depois que este PR for juntado."
+            echo
+            echo "Arquivos com conflito, marcados com \`<<<<<<<\` e \`>>>>>>>\`:"
+            echo
+            echo "$files"
+            echo
+            echo "Resolva na branch \`sync/conflicts\`, tire o PR do rascunho e junte com **Create a merge commit**. Squash ou rebase faz os conflitos voltarem."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --draft --base main --head sync/conflicts \
+            --title "Conflitos: $(git log -1 --format=%s)" --body-file "$RUNNER_TEMP/body.md"
 
   check:
     name: Check
@@ -96,7 +128,7 @@ jobs:
       TITLE: A atualização com o projeto original falhou
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # The first failure is retried by sync-retry.yml.
-      PASSED: ${{ !contains(needs.*.result, 'failure') }}
+      PASSED: ${{ !contains(needs.*.result, 'failure') && needs.merge.outputs.conflicts != 'true' }}
       FAILED: ${{ contains(needs.*.result, 'failure') && github.run_attempt > 1 }}
     steps:
       - run: |

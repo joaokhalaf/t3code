@@ -2,12 +2,15 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- A one-shot maintenance script; synchronous Node APIs keep it small.
 // Merges the original project's main into the current branch. Both the common ancestor and the new
 // version are rebranded first, so the rename never conflicts and only real overlaps are left.
+// With --keep-conflicts, overlaps are committed between conflict markers for someone to resolve, and
+// the script exits with status 2 after listing the files.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
 const UPSTREAM_URL = "https://github.com/pingdotgg/t3code.git";
+const keepConflicts = process.argv.includes("--keep-conflicts");
 const root = NodePath.resolve(import.meta.dirname, "..");
 const DEPENDENCIES = [
   ".",
@@ -151,10 +154,15 @@ try {
     { cwd: root, encoding: "utf8" },
   );
   const [tree, ...conflicts] = merge.stdout.trim().split("\n");
-  if (merge.status !== 0 || tree === undefined) {
-    console.error(`Conflicts to resolve by hand:\n${conflicts.join("\n")}${merge.stderr}`);
-    process.exitCode = 1;
-  } else {
+  const conflicted = merge.status === 1 && tree !== undefined;
+  if (tree === undefined || (merge.status !== 0 && !conflicted)) {
+    throw new Error(`git merge-tree failed: ${merge.stderr}`);
+  }
+  if (conflicted) {
+    console.error(`Conflicts to resolve by hand:\n${conflicts.join("\n")}`);
+    process.exitCode = keepConflicts ? 2 : 1;
+  }
+  if (!conflicted || keepConflicts) {
     const count = git(["rev-list", "--count", `${base}..${upstream}`]);
     const message = `Merge ${count} commits from T3 Code (${upstream.slice(0, 9)})`;
     const commit = git(["commit-tree", tree, "-p", ours, "-p", upstream, "-m", message]);
