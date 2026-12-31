@@ -74,6 +74,7 @@
     "./scheduledTask": "./src/scheduledTask.ts",
     "./secretReference": "./src/secretReference.ts",
     "./secretRequest": "./src/secretRequest.ts",
+    "./keyVault": "./src/keyVault.ts",
     "./server": "./src/server.ts",
     "./settings": "./src/settings.ts",
     "./settingsSecretValue": "./src/settingsSecretValue.ts",

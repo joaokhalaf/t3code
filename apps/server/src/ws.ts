@@ -261,6 +261,7 @@ import {
   userFacingDispatchErrorMessage,
 } from "./orchestration-v2/UserFacingErrors.ts";
 import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
+import * as KeyVault from "./secrets/KeyVault.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
@@ -2497,6 +2498,7 @@ export const layerServerConfigWsRpc = (options: {
           secretRequestReferences: true,
           pastedSecretFiles: true,
           pastedSecretReferences: true,
+          keyVault: true,
           featureFlags: {
             secretProviders: featureFlags.secretProviders,
           },
@@ -3496,6 +3498,7 @@ const layerWsRpc = (
         const toWorkflowRequestError = (error: Workflows.WorkflowError) =>
           new WorkflowRequestError({ message: error.message });
         const secretRequests = yield* SecretRequests.SecretRequests;
+        const keyVault = yield* KeyVault.KeyVault;
         const feedbackStore = yield* FeedbackStore.FeedbackStore;
         const guestShares = yield* GuestShareService.GuestShareService;
         const pullRequests = yield* PullRequestService.PullRequestService;
@@ -4137,6 +4140,10 @@ const layerWsRpc = (
               ),
               Effect.map((file) => ({ file })),
             ),
+          [WS_METHODS.keyVaultList]: () =>
+            keyVault.list.pipe(Effect.map((keys) => ({ names: keys.map(({ name }) => name) }))),
+          [WS_METHODS.keyVaultSave]: (input) => keyVault.save(input),
+          [WS_METHODS.keyVaultRemove]: (input) => keyVault.remove(input),
           [WS_METHODS.agentFeedbackAnswerRequest]: (input) => feedbackStore.answer(input),
           [WS_METHODS.scheduledTasksListWebhookDeliveries]: (input) =>
             Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(

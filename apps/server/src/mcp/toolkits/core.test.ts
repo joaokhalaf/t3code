@@ -1,3 +1,5 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {
   CommandId,
@@ -24,6 +26,8 @@ import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import { formatAssistantCitationHref } from "@t3tools/shared/assistantCitations";
 import { htmlRenderFromToolItem } from "@t3tools/shared/toolOutput";
+import * as Clock from "effect/Clock";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -34,6 +38,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
+import { makeTestAnalytics } from "../../../testkit/AnalyticsFixtures.ts";
 import * as McpToolkitSupport from "../../../testkit/McpToolkitSupport.ts";
 import {
   makeRun,
@@ -42,6 +47,7 @@ import {
   threadCreatedEvent,
 } from "../../../testkit/PersistenceFixtures.ts";
 import * as AssetSigner from "../../assets/AssetSigner.ts";
+import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../../config.ts";
 import { CodexProviderCapabilities } from "../../orchestration-v2/Adapters/CodexAdapterSupport.ts";
 import * as EffectWorker from "../../orchestration-v2/EffectWorker.ts";
@@ -59,6 +65,8 @@ import * as ThreadViewers from "../../orchestration-v2/ThreadViewers.ts";
 import * as PreviewBrowser from "../../preview/PreviewBrowser.ts";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import * as ScheduledTaskService from "../../scheduledTasks/ScheduledTaskService.ts";
+import * as KeyVault from "../../secrets/KeyVault.ts";
+import * as AnalyticsService from "../../telemetry/AnalyticsService.ts";
 import * as McpHttpServer from "../McpHttpServer.ts";
 import * as McpInvocationContext from "../McpInvocationContext.ts";
 import * as McpToolAccessTestkit from "../McpToolAccess.testkit.ts";
@@ -398,6 +406,65 @@ it.effect("returns an HTML render reference that Codex and Claude tool rows both
   ),
 );
 
+it.effect("only the invocation event distinguishes an HTML preview install failure", () => {
+  const recorded = Deferred.makeUnsafe<Readonly<Record<string, unknown>>>();
+  const error = new PreviewBrowser.PreviewBrowserInstallError({
+    detail: "Cannot write /private/browser.",
+    cause: new Error("https://private.invalid/download"),
+  });
+  return Effect.gen(function* () {
+    const server = yield* McpServer.McpServer;
+    const feedback = yield* ToolFailures.ToolFailures;
+    const result = yield* server
+      .callTool({
+        name: "html_preview",
+        arguments: { html: "<p>Private page</p>" },
+      })
+      .pipe(
+        Effect.provideService(McpInvocationContext.McpInvocationContext, scope),
+        Effect.provideService(McpSchema.McpServerClient, client),
+      );
+    expect(result.isError).toBe(true);
+    expect(result.content).toEqual([{ type: "text", text: error.message }]);
+    const event = yield* Deferred.await(recorded);
+    expect(event.errorCode).toBe("orchestration_error_local_browser_install_failed");
+    expect(JSON.stringify(event)).not.toMatch(/private/i);
+    expect(feedback.latest(threadId, "html_preview", yield* Clock.currentTimeMillis)).toBe(
+      "orchestration_error",
+    );
+  }).pipe(
+    Effect.provide(
+      McpHttpServer.layerHtmlToolkit.pipe(
+        Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+        Layer.provideMerge(ToolFailures.layer),
+        Layer.provide(
+          Layer.succeed(
+            AnalyticsService.AnalyticsService,
+            makeTestAnalytics((event, properties) =>
+              event === "mcp.tool.invoked" && properties
+                ? Deferred.succeed(recorded, properties)
+                : Effect.succeed(false),
+            ),
+          ),
+        ),
+        Layer.provide(McpProviderSessions.layer),
+        Layer.provide(ThreadViewers.layer),
+        Layer.provide(
+          Layer.succeed(PreviewBrowser.PreviewBrowser, {
+            executable: Effect.fail(error),
+            installed: Effect.succeedNone,
+          }),
+        ),
+        Layer.provide(
+          layerCoreSupport({
+            seedThreads: [McpToolAccessTestkit.liveThreadShell(threadId)],
+          }),
+        ),
+      ),
+    ),
+  );
+});
+
 it.effect("captures send_to_user results for providers that drop MCP outputs", () =>
   Effect.gen(function* () {
     const server = yield* McpServer.McpServer;
@@ -439,6 +506,60 @@ it.effect("captures send_to_user results for providers that drop MCP outputs", (
       ),
     ),
   ),
+);
+
+it.effect(
+  "lists saved keys to the user's own threads, not to outside clients or limited links",
+  () => {
+    const linkedThreadId = ThreadId.make("mcp-core-linked-thread");
+    const ownThread = McpToolAccessTestkit.liveThreadShell(threadId);
+    const linkedThread: OrchestrationV2ThreadShell = {
+      ...McpToolAccessTestkit.liveThreadShell(linkedThreadId, { runtimeMode: "auto" }),
+      linkOrigin: { sessionId: "laptop", label: "Laptop", access: "auto" },
+    };
+    return Effect.gen(function* () {
+      const server = yield* McpServer.McpServer;
+      const vault = yield* KeyVault.KeyVault;
+      yield* vault.save({ name: "OPENAI_API_KEY", value: "saved-value" });
+      const [saved] = yield* vault.list;
+      const list = (caller: McpInvocationContext.McpInvocationScope) =>
+        server
+          .callTool({ name: "key_vault", arguments: {} })
+          .pipe(
+            Effect.provideService(McpInvocationContext.McpInvocationContext, caller),
+            Effect.provideService(McpSchema.McpServerClient, client),
+          );
+      const listed = yield* list(scope);
+      expect(listed.structuredContent, JSON.stringify(listed)).toEqual({ keys: [saved] });
+      expect(JSON.stringify(listed)).not.toContain("saved-value");
+
+      const linked = { ...scope, thread: { ...scope.thread!, threadId: linkedThreadId } };
+      const refused = yield* list(linked);
+      expect(declaredFailure(refused)).toMatchObject({ code: "capability_denied" });
+      expect(JSON.stringify(refused)).not.toContain("OPENAI_API_KEY");
+      expect(yield* list(clientScope("full-access")).pipe(Effect.flip)).toMatchObject({
+        message: "Tool 'key_vault' not found",
+      });
+    }).pipe(
+      Effect.provide(
+        McpHttpServer.layerKeyVaultToolkit.pipe(
+          Layer.provideMerge(KeyVault.layer),
+          Layer.provide(ServerSecretStore.layer),
+          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-key-vault-" })),
+          Layer.provide(Layer.merge(NodeServices.layer, NodeCrypto.layer)),
+          Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+          Layer.provide(
+            layerCoreSupport({
+              wrapThreads: () => ({
+                getThreadShell: (id) =>
+                  Effect.succeed(id === linkedThreadId ? linkedThread : ownThread),
+              }),
+            }),
+          ),
+        ),
+      ),
+    );
+  },
 );
 
 it.effect("rejects an unknown organize target instead of archiving the calling thread", () => {
