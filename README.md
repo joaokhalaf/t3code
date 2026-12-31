@@ -75,13 +75,15 @@ Abra o endereço de pareamento que aparece no terminal. O [guia de desenvolvimen
 
 ## Atualização automática
 
-O Jaca acompanha o T3 Code. Uma vez por dia, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito ou erro, ele abre uma issue neste repositório. A mesma rotina gera um instalador novo, e o app se atualiza por ele.
+O Jaca acompanha o T3 Code. Uma vez por dia, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito, ele abre um PR em rascunho com os trechos marcados. Se houver erro, abre uma issue. A mesma rotina gera um instalador novo, e o app se atualiza por ele.
 
 Para atualizar à mão:
 
 ```bash
 node scripts/sync-upstream.ts
 ```
+
+Com `--keep-conflicts`, os conflitos entram no commit, marcados para você resolver. Junte o PR do sync sempre com **Create a merge commit**, porque squash ou rebase faz os conflitos voltarem.
 
 Se o projeto original mudar os ícones, rode também `node apps/web/scripts/render-icons.ts`.
 
