@@ -25,19 +25,28 @@ const INK = {
 
 // The picture fills an empty chat and dims once there are messages to read over it. The composer is
 // solid, and the header and headline carry a shade of their own, so letters never run into text.
-const backdropCss = (root: string, base: string, card: string, line: string, dim: string) => `
+// The row under the composer has no page colour to blend into, so it is a tray tucked behind the card.
+const backdropCss = (
+  root: string,
+  base: string,
+  card: string,
+  tray: string,
+  line: string,
+  dim: string,
+) => `
 ${root} [data-workspace-area="conversation"], ${root} [data-chat-column], ${root} [data-empty-home] { background: linear-gradient(${base}, transparent 7rem), ${base} var(--theme-background-image) center / cover no-repeat !important; }
 ${root} [data-chat-column] [data-workspace-area="conversation"], ${root} [data-chat-column] [data-chat-header] { background: transparent !important; }
 ${root} [data-chat-column]:has([data-timeline-row-kind]) { background: linear-gradient(${dim}, ${dim}), ${base} var(--theme-background-image) center / cover no-repeat !important; }
 ${root} [data-chat-composer-stack] :is(h1, h1 ~ p), ${root} [data-empty-home] [data-slot="empty-header"] { text-shadow: 0 0 0.25rem ${base}, 0 0 0.75rem ${base}, 0 0 1.5rem ${base}, 0 0 2.5rem ${base}; }
 ${root} [data-chat-composer-stack] { --glass-opacity: 100%; }
-${root} [data-slot="composer-context-strip"] { border-radius: 0 0 1rem 1rem; }
+${root} [data-slot="composer-context-strip"] { margin-top: -1rem; padding-block: 1.25rem 0.25rem; border-radius: 0 0 1rem 1rem; background: ${tray}; box-shadow: inset 0 0 0 1px ${line}; }
 ${root} [data-thread-details-card] { background: ${card} !important; border-color: ${line} !important; backdrop-filter: blur(18px); }
 `;
 const DARK_BACKDROP_CSS = backdropCss(
   ":root.dark",
   "rgb(7 8 10)",
   "rgb(23 24 27 / 82%)",
+  "rgb(18 19 22)",
   "rgb(255 255 255 / 10%)",
   "rgb(7 8 10 / 72%)",
 );
@@ -45,6 +54,7 @@ const LIGHT_BACKDROP_CSS = backdropCss(
   ":root:not(.dark)",
   "rgb(250 251 253)",
   "rgb(255 255 255 / 82%)",
+  "rgb(244 245 247)",
   "rgb(0 0 0 / 10%)",
   "rgb(250 251 253 / 80%)",
 );
