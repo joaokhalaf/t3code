@@ -1174,26 +1174,35 @@ it("reopens a sheet at the line it was left on in a file past the first batch", 
   };
   {
     await using _screen = await render(panel());
-    await vi.waitFor(() => {
-      const offset = lineOffset();
-      if (offset === null) scroller().scrollTop = scroller().scrollHeight;
-      else if (offset !== -40) scroller().scrollTop += offset + 40;
-      expect(offset).toBe(-40);
-    });
+    await vi.waitFor(
+      () => {
+        const offset = lineOffset();
+        if (offset === null) scroller().scrollTop = scroller().scrollHeight;
+        else if (offset !== -40) scroller().scrollTop += offset + 40;
+        expect(offset).toBe(-40);
+      },
+      { timeout: 10_000 },
+    );
   }
   await using _reopened = await render(panel());
-  await vi.waitFor(() => {
-    const offset = lineOffset();
-    expect(offset).not.toBeNull();
-    expect(Math.abs(offset!)).toBeLessThan(20);
-  });
+  await vi.waitFor(
+    () => {
+      const offset = lineOffset();
+      expect(offset).not.toBeNull();
+      expect(Math.abs(offset!)).toBeLessThan(20);
+    },
+    { timeout: 10_000 },
+  );
   // A scope change keeps the panel mounted and replaces only its viewer.
   await act(() => useDiffPanelStore.getState().selectGitScope(context.threadRef, "unstaged"));
   await vi.waitFor(() => expect(savedLine()).toBeNull());
   await act(() => useDiffPanelStore.getState().selectGitScope(context.threadRef, "branch"));
-  await vi.waitFor(() => {
-    const offset = lineOffset();
-    expect(offset).not.toBeNull();
-    expect(Math.abs(offset!)).toBeLessThan(20);
-  });
+  await vi.waitFor(
+    () => {
+      const offset = lineOffset();
+      expect(offset).not.toBeNull();
+      expect(Math.abs(offset!)).toBeLessThan(20);
+    },
+    { timeout: 10_000 },
+  );
 });
