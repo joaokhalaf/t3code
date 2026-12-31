@@ -2,35 +2,79 @@ name: Release
 
 # Builds the Windows installer and publishes it. The app updates itself from these releases.
 on:
+  # A merge made by hand releases once CI passes on main. The sync starts this workflow itself,
+  # because its push uses the workflow token, which starts no CI run.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
-        description: Version without the v, such as 1.0.0
-        required: true
+        description: Version without the v, such as 1.0.0. Empty means the next patch, if the app changed
+        required: false
         type: string
 
+# One release at a time, so each run sees the version the previous one published.
+# Runs that will not release stay out of the group, where they could replace a waiting one.
 concurrency:
-  group: release
+  group: ${{ (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')) && 'release' || github.run_id }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
+env:
+  # On workflow_run, github.sha is the newest commit on main, which CI may not have checked yet.
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+
 jobs:
+  version:
+    name: Choose version
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Choose version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          if [ -n "$REQUESTED" ]; then
+            echo "version=$REQUESTED" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName | ltrimstr("v")')
+          # Workflows and documentation do not reach the installed app.
+          changed=$(gh api "repos/$GH_REPO/compare/v$latest...$COMMIT" \
+            --jq '[.files[].filename | select(test("^(\\.github/|docs/|[^/]+\\.md$)") | not)] | length')
+          if [ "$changed" = 0 ]; then
+            echo "Nothing to release since $latest"
+          else
+            echo "version=${latest%.*}.$((${latest##*.} + 1))" >> "$GITHUB_OUTPUT"
+          fi
+
   windows:
     name: Windows x64
+    needs: version
+    if: needs.version.outputs.version != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
       contents: write
     env:
-      VERSION: ${{ inputs.version }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Validate version
         run: '[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]'
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          ref: ${{ env.COMMIT }}
           sparse-checkout: |
             /*
             !/.repos/
@@ -98,5 +142,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" release-publish/* --target "$GITHUB_SHA" --title "Jaca $VERSION" \
+          gh release create "v$VERSION" release-publish/* --target "$COMMIT" --title "Jaca $VERSION" \
             --notes "Windows x64 installer. It is not code signed, so SmartScreen asks before the first run. Jaca is an unofficial fork of T3 Code, not affiliated with T3 Tools, Inc."

@@ -75,7 +75,7 @@ Abra o endereço de pareamento que aparece no terminal. O [guia de desenvolvimen
 
 ## Atualização automática
 
-O Jaca acompanha o T3 Code. Uma vez por dia, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito, ele abre um PR em rascunho com os trechos marcados. Se houver erro, abre uma issue. A mesma rotina gera um instalador novo, e o app se atualiza por ele.
+O Jaca acompanha o T3 Code. Uma vez por dia, o workflow [`sync.yml`](./.github/workflows/sync.yml) traz os commits novos, troca o nome e roda todas as checagens. A `main` só muda se tudo passar. Se houver conflito, ele abre um PR em rascunho com os trechos marcados. Se houver erro, abre uma issue. Toda mudança do app que chega à `main`, pela rotina ou por um PR juntado à mão, gera um instalador novo depois que as checagens passam, e o app se atualiza por ele.
 
 Para atualizar à mão:
 
